@@ -1,6 +1,6 @@
 # Open in WhatsApp redesign, 2026
 
-Status: proposed for Sahil's review, 3 December 2026.
+Status: proposed for Sahil's review, 3 December 2026. Revised 4 December 2026 for his round 3 rules (see "Design-system rules").
 
 This proposal brings Open in WhatsApp into Sahil's personal brand (direction H, the same system as sahilsaleem.com). It is design only. This PR adds this document and a clickable prototype. It changes no app code, builds nothing and uploads nothing to a store.
 
@@ -47,7 +47,7 @@ The approved app icon for Open in WhatsApp already exists on sahilsaleem.com (`p
 Why this is safe, and where it is a risk:
 
 - Lime is the closest brand colour to WhatsApp's green. It is yellower and the app never uses a bubble, a handset badge or WhatsApp's green, so it should not read as WhatsApp's own. This is a judgement, not a test. D2 says what to do if it reads too close.
-- Lime on white is **1.45 to 1**. It never carries text on white, and it never makes a button edge on white. It is used as a filled block with black text (12.99 to 1), as the arrow in the icon, and in dark mode as the button.
+- Lime on white is **1.45 to 1**. It never carries text on white, and it never makes a button edge on white. It is used as a filled block with black text (12.99 to 1) and as the arrow in the icon. Text on lime or amber is always `#111`, never white.
 
 ### Colour tokens
 
@@ -62,17 +62,18 @@ Pure white `#FFFFFF` ground in light, `#111111` in dark. Never off-white or crea
 | Accent tint | `#F1F8CF` | `#3A4210` | Fields, chips, the "WhatsApp found" check |
 | Amber tint | `#FFF0C2` | `#4A3500` | Warning and error blocks |
 | Danger | `#C8102E` | `#FF6B7D` | The error mark |
-| Button | `#111111` | `#C6E33A` | The primary button (D3) |
+| Button | `#111111`, white text | `#FFFFFF`, `#111111` text | The primary button, ink with ink-on-fill text (D3) |
 | Focus | `#1F35C9` (cobalt) | `#C6E33A` | Keyboard and switch focus |
-| Hand note | `#1F35C9` | `#C6E33A` | The one Gochi Hand note |
+| Hand-drawn mark | `#1F35C9` | `#C6E33A` | The one underline stroke on "Just once" |
 
 Contrast, computed with the WCAG formula, rounded for display:
 
 | Pair | Ratio | Decision |
 | --- | --- | --- |
 | Ink on white | 18.88 | Body and headings |
-| Black on lime | 12.99 | Result block, dark-mode button |
-| Lime on black | 12.99 | Dark-mode button and focus |
+| Black on lime | 12.99 | The result block |
+| Lime on black | 12.99 | Dark focus ring |
+| `#111` on white (dark button) | 18.88 | Dark-mode primary button |
 | Black on lime tint | 17.15 | Text on tinted fields |
 | Muted `#555` on white | 7.46 | Help text |
 | `#BDBDBD` on `#111` | 10.05 | Dark help text |
@@ -88,9 +89,10 @@ These pairs are proven. The whole UI is not: recheck on a device, including disa
 
 - Headings: Archivo at width 62%, weight 900. Set the font's width axis, not a squeeze on the glyphs.
 - Body and UI: Archivo, width 100%, weight 500, 700 for buttons and labels.
-- Gochi Hand for the one small hand mark, "Not Always!", and the "made by Sahil" stamp.
+- No handwriting typeface for words. Hand-drawn marks are SVG strokes: the prototype has one, a wobbly underline under "Just once" in step 2. The only Gochi Hand left is the "S." inside the approved icon, which is part of that artwork.
+- No eyebrow labels (the small, often uppercase tag above a heading). The result block no longer has an "Opens" label above the address.
 - Sizes in sp, so they scale with the user's text size. At 150% text nothing is cut (screen: Home, large text).
-- The prototype loads the fonts from Google Fonts. The real app must bundle them, with no runtime download (D13).
+- The prototype loads Archivo from Google Fonts. The real app must bundle it, with no runtime download (D13).
 
 ### Cards, blocks and boxes
 
@@ -106,7 +108,7 @@ Sahil's rule, updated 2026-12-03: no panel, fill or outline where spacing and ty
 ### Buttons and where they sit
 
 - A flow button (Save, Call instead, Open Android settings, View source) is pinned to the bottom. Save is pinned to the bottom of the screen. A sheet's main action is pinned to the bottom of the sheet, above a **Close** text button. Both stay in the same place whatever is above them.
-- Primary button: black with white text in light, lime with black text in dark (D3). Pill shape, 52 dp high.
+- Primary button: ink fill, white text in light; white fill, `#111` text in dark (D3). No pink or lime fill behind text. Pill shape, 52 dp high.
 - Save is disabled until the code changes, so it is clear when there is something to save.
 
 ### Platform wins
@@ -115,6 +117,17 @@ Sahil's rule, updated 2026-12-03: no panel, fill or outline where spacing and ty
 - Details open in a bottom sheet over the current screen, never a new page. Help, About, Examples and every error use a Material bottom sheet. System back or a tap on the dimmed area closes it.
 - Material 3 components (fields, chips, switch, snackbar, bottom sheet). Gestures, ripples and focus follow the platform.
 - There is no reordering in this app, so no drag handle is needed.
+
+### Design-system rules in force
+
+From Sahil's reviews, applied to every screen here:
+
+- No eyebrow text. No handwritten typeface for words, only hand-drawn SVG marks.
+- Never white text on amber or lime. Text on them is `#111`.
+- Primary buttons are ink. Pink is for marks and small accents, never a fill behind text. This app uses no pink.
+- No bar down the left edge of a card or row. No thin outline on a rounded box.
+- Flow buttons pinned to the bottom. Details in a bottom sheet. Reordering by drag handle (nothing here reorders).
+- Every app has the same About screen (screen 22).
 
 ## Screens, one by one
 
@@ -128,7 +141,7 @@ IDs match the prototype's index.
 
 ### The app screen
 
-4. **Home** (`home`). The only screen the app has, in the same order. Top row: the icon, the name, Help and About buttons. A condensed heading, "Tap a number. Open the chat." A status line that says which app will open (D9). **How it works** as three short steps, with the hand note "Not Always!" on step 2. **Country code for local numbers**: a field with a `+` prefix, the same help text, tightened. **Try a number**: a field, five tappable examples and the result (D7, D8). A "Use system colours" switch (D12). A row for "Picked Always by mistake?". A footer with the stamp, the version and the licence (D11). **Save** is pinned at the bottom.
+4. **Home** (`home`). The only screen the app has, in the same order. Top row: the icon, the name, Help and About buttons. A condensed heading, "Tap a number. Open the chat." A status line that says which app will open (D9). **How it works** as three short steps. Step 2 reads "Choose Just once, not Always." with a hand-drawn underline under "Just once". **Country code for local numbers**: a field with a `+` prefix, the same help text, tightened. **Try a number**: a field, five tappable examples and the result (D7, D8). A "Use system colours" switch (D12). A row for "Picked Always by mistake?". An **About** row (D11). **Save** is pinned at the bottom.
 5. **Home, scrolled to the cards** (`home-lower`). The lower half, with a number that shows the bracket-zero rule.
 6. **Code changed, Save ready** (`home-edit`). Save is active. The preview uses the new code and says it is not saved yet.
 7. **Saved** (`home-saved`). A snackbar says "Saved: +966", replacing the toast. Same words as today.
@@ -161,13 +174,16 @@ Success stays invisible. Only an error draws a sheet, so the common path is unch
 ### Sheets
 
 21. **Help** (`help`). Three items, all from the README: Picked Always by mistake; Two WhatsApps (they share one package name, so the app cannot choose for you); A number that will not open (short codes). **Open Android settings** is pinned at the bottom (D10).
-22. **About** (`about`). The icon, version 1.0, "Free and open source under GPL-3.0", one line saying the app is not made by or connected to WhatsApp, the "made by Sahil" stamp, **View source**. No donation or support link, anywhere in the app (D11).
+22. **About** (`about`). The standard About every one of Sahil's apps gets, in this order: the icon and name; "Version 1.0 (build 1)", which are the `versionName` and `versionCode` in `build.gradle.kts`; one plain sentence, "Tap a phone number and it opens as a WhatsApp chat."; "Made by Sahil Saleem", a link to https://sahilsaleem.com; Privacy policy; Send feedback, an email address, never a phone number; Open-source licences; and the GitHub mark with a "go out" arrow for the public repo. A small line after that says the app is not made by or connected to WhatsApp. There is **no Ziina or support link**: that is for Suede Cam and Meterkat only, and never in an iOS build. It opens from the info button in the top row, or from the **About** row on Home, which is this app's Settings. It is a tall bottom sheet over Home, not a new page (D11).
+23. **Open-source licences** (`licences`). Opened from About, replacing its content, with **Back** pinned at the bottom. Lists the app's own GPL-3.0, then Archivo (SIL OFL 1.1), Material Components (Apache-2.0), AndroidX (Apache-2.0) and the Gradle wrapper (Apache-2.0). The list is a draft: it must be regenerated from the real dependencies at build time.
+
+Two addresses in About are not decided here. The feedback address in the prototype is `hello@sahilsaleem.com`, the public contact address on his site. The privacy policy needs a page to point at. The app collects nothing and makes no network calls of its own (it hands a `wa.me` link to WhatsApp or a browser), so the page can be short, but it has to exist first. Neither is proven.
 
 ### Identity
 
-23. **Card style, three ways** (`cards`). See D1.
-24. **App icon** (`icon`). The approved icon, as it is, beside the current green one. Then round, squircle and square masks, the Android adaptive version with the S. moved in (D5), and a themed icon.
-25. **Launcher** (`launcher`). The icon among sample icons, with the label cut to two lines. With system colours on, the tile becomes a themed icon in the wallpaper colour.
+24. **Card style, three ways** (`cards`). See D1.
+25. **App icon** (`icon`). The approved icon, as it is, beside the current green one. Then round, squircle and square masks, the Android adaptive version with the S. moved in (D5), and a themed icon.
+26. **Launcher** (`launcher`). The icon among sample icons, with the label cut to two lines. With system colours on, the tile becomes a themed icon in the wallpaper colour.
 
 ## Icon
 
@@ -212,7 +228,7 @@ Design only now. For when Sahil says go. None of this has been run.
 
 - **Theme.** Move from `Theme.AppCompat.DayNight` to a Material 3 theme (D14). Keep the XML views. No Compose rewrite.
 - **Dependency.** One: Material Components. Nothing else new.
-- **Fonts.** Bundle Archivo and Gochi Hand as font resources (D13). Size unproven until measured. If it matters, use static instances for the two Archivo styles used instead of the variable file.
+- **Fonts.** Bundle Archivo as a font resource (D13). Size unproven until measured. If it matters, use static instances for the two Archivo styles used instead of the variable file.
 - **Normalizer.** A "why" list (D8) needs the result type to carry notes. Keep the rules exactly as they are. Add the notes with tests for each case, and keep every existing test passing. The "never change a number that has a country code" rule must not move.
 - **Error sheet.** `RedirectActivity` stays transparent and invisible on success. For an error it shows a bottom sheet over the calling app and then finishes when closed. This is a change to how the activity works and needs a device test.
 - **Call instead.** Open the dialler with the number using `ACTION_DIAL`, aimed at the default dialler package. A plain `ACTION_DIAL` would come back to this app. Whether that targeting works on Sahil's phone and on cloned apps is unproven.
@@ -236,7 +252,7 @@ Recommendations first. Each is tagged on the screen it affects in the prototype.
 
 1. **Card style.** Choose A, no container; B, a filled block; or C, a white card with a 2px `#111` outline and the hard shadow. *Recommend A.* Spacing and type do the grouping, and a filled block is kept for the result, alerts and sheets. If B, fields and the steps get a tint. If C, only a big moment such as a share card uses it.
 2. **One accent: lime.** It follows the approved icon. *Recommend lime.* If it reads too close to WhatsApp's green on a real phone, keep the icon as it is and move controls to cobalt `#1F35C9` with white text.
-3. **Primary button colour.** Black in light and lime in dark, or lime in both. *Recommend black in light, lime in dark.* Lime on white has no edge (1.45 to 1).
+3. **Primary button colour.** *Recommend ink fill with ink-on-fill text:* `#111` with white text in light, white with `#111` text in dark. No pink or lime fill behind text. Lime on white has no edge (1.45 to 1). Lime stays for the result block, with `#111` text.
 4. **Name in the chooser and launcher.** The app says "Open in WhatsApp". The site and the repo say "Open with WhatsApp". *Recommend keeping "Open in WhatsApp"*: it reads right under the chooser's "Open with". The site's name then needs to change. If the app renames, "Open with Open with WhatsApp" must be avoided.
 5. **S. on Android's adaptive icon.** *Recommend moving the S. inside the circle mask.* The only change to the approved artwork, and only for the launcher. The other choice is to keep the corner and let round masks clip it.
 6. **Errors: toast or sheet.** *Recommend the bottom sheet with Call instead.* The toast stays only as the fallback if the sheet cannot be shown. Costs a change to `RedirectActivity` and a device test.
@@ -244,9 +260,9 @@ Recommendations first. Each is tagged on the screen it affects in the prototype.
 8. **Say what changed.** *Recommend yes.* "Added +971" or "Dropped the extension" under the result. Needs a small, tested addition to the number code.
 9. **Show which app opens.** *Recommend yes.* A line on Home that says WhatsApp, WhatsApp Business or the browser. The code already knows.
 10. **Help sheet.** *Recommend yes.* Moves three README notes into the app and adds **Open Android settings**.
-11. **About sheet and stamp.** *Recommend yes.* Version, licence, source, a not-affiliated line, and the "made by Sahil" stamp. No donation link.
+11. **About screen.** The standard contents are fixed (see screen 22). The call is placement. *Recommend a tall bottom sheet over Home, opened from an About row and the info button*, in line with "details open in a sheet". The other choice is a separate full screen. Privacy policy address and feedback address need confirming.
 12. **System colours option.** *Recommend yes, off by default.* Android 12 and up.
-13. **Bundle the fonts.** *Recommend yes.* Archivo and Gochi Hand inside the app. The size is unproven until built. The alternative is the system font, which loses the brand heading.
+13. **Bundle the font.** *Recommend yes.* Archivo inside the app. No handwriting font ships, because no words use one. The size is unproven until built. The alternative is the system font, which loses the brand heading.
 14. **Move to Material 3 components.** *Recommend yes, keep Views.* One new dependency.
 
 ## What was checked

@@ -167,6 +167,8 @@ svg.i.f{fill:currentColor;stroke:none}
 .sheet .sb-pin{flex:none;padding:10px 20px 0;display:grid;gap:2px}
 .sheet.tall{max-height:92%}
 .sheet h2{margin:0 0 8px}
+.topback{display:inline-flex;align-items:center;gap:4px;min-height:48px;margin:-8px 0 4px -8px;padding:0 12px 0 4px;border:0;border-radius:999px;background:none;color:var(--ink);font-weight:700}
+.topback:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .aico{width:24px;display:grid;place-items:center;flex:none}
 .aico:empty{display:none}
 .list{margin-top:6px}
@@ -505,9 +507,9 @@ add({id:'about',g:'sheets',t:'About',d:[11],what:'The same About every app of Sa
  ${aboutRow('','Open-source licences','','licences')}
  <button class="row"><span class="aico">${I.gh}</span><span class="t"><b>GitHub</b><small>SahilUX/open-with-whatsapp</small></span>${I.ext}</button>
  </div><p class="mute sm" style="margin-top:6px">Not made by or connected to WhatsApp.</p>`,closeBtn('home'),{parent:'home',tags:dtag(11),tall:true})};}});
-add({id:'licences',g:'sheets',t:'Open-source licences',d:[11],what:'One list, opened from About. The app\'s own licence first, then what it ships with.',kept:'-',proto:'Back returns to About.',
+add({id:'licences',g:'sheets',t:'Open-source licences',d:[11],what:'One list, opened from About. The app\'s own licence first, then what it ships with. Back is at the top left. Close is the plain text button at the bottom.',kept:'-',proto:'Back returns to About.',
  render:()=>{const h=home();const L=[['Open in WhatsApp','GPL-3.0'],['Archivo','SIL Open Font License 1.1'],['Material Components for Android','Apache-2.0'],['AndroidX','Apache-2.0'],['Gradle wrapper','Apache-2.0']];
- return {...h,after:sheet(`<h2 class="hd mid">Open-source licences</h2><div class="tbl" style="gap:16px;margin-top:14px">${L.map(([n,l])=>`<div><b style="font-weight:700">${n}</b><br><span class="mute sm">${l}</span></div>`).join('')}</div>`,`<button class="btn text" data-go="about">Back</button>`,{parent:'about',tags:dtag(11),tall:true})};}});
+ return {...h,after:sheet(`<button class="topback" data-go="about">${I.back}Back</button><h2 class="hd mid">Open-source licences</h2><div class="tbl" style="gap:16px;margin-top:14px">${L.map(([n,l])=>`<div><b style="font-weight:700">${n}</b><br><span class="mute sm">${l}</span></div>`).join('')}</div>`,closeBtn('home'),{parent:'about',tags:dtag(11),tall:true})};}});
 
 /* ============ Runtime ============ */
 const el=id=>document.getElementById(id);

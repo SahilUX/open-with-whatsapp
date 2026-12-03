@@ -107,7 +107,10 @@ Sahil's rule, updated 2026-12-03: no panel, fill or outline where spacing and ty
 
 ### Buttons and where they sit
 
-- A flow button (Save, Call instead, Open Android settings, View source) is pinned to the bottom. Save is pinned to the bottom of the screen. A sheet's main action is pinned to the bottom of the sheet, above a **Close** text button. Both stay in the same place whatever is above them.
+- The forward or primary action (Save, Call instead, Open Android settings) is pinned to the bottom. Save is pinned to the bottom of the screen. A sheet's primary action is pinned to the bottom of the sheet, above a plain **Close** text button. Both stay in the same place whatever is above them.
+- **Back** is never in a bottom row. It is at the top left, as a chevron and the word, or the platform's own back control (the system gesture, or the sheet's dimmed area). Only the Licences sheet has an in-app Back.
+- One primary action per screen, ink fill with ink-on-fill text. A secondary action (Close) is a plain text button, visibly weaker. No two filled buttons side by side. The only pair of equal buttons in the prototype is **Just once** and **Always** in Android's own chooser, which is the system's and not ours.
+- Labels fit on one line. The primary takes the full width.
 - Primary button: ink fill, white text in light; white fill, `#111` text in dark (D3). No pink or lime fill behind text. Pill shape, 52 dp high.
 - Save is disabled until the code changes, so it is clear when there is something to save.
 
@@ -128,6 +131,7 @@ From Sahil's reviews, applied to every screen here:
 - No bar down the left edge of a card or row. No thin outline on a rounded box.
 - Flow buttons pinned to the bottom. Details in a bottom sheet. Reordering by drag handle (nothing here reorders).
 - Every app has the same About screen (screen 22).
+- Back at the top left, never at the bottom. One primary action per screen. Labels on one line.
 
 ## Screens, one by one
 
@@ -175,7 +179,7 @@ Success stays invisible. Only an error draws a sheet, so the common path is unch
 
 21. **Help** (`help`). Three items, all from the README: Picked Always by mistake; Two WhatsApps (they share one package name, so the app cannot choose for you); A number that will not open (short codes). **Open Android settings** is pinned at the bottom (D10).
 22. **About** (`about`). The standard About every one of Sahil's apps gets, in this order: the icon and name; "Version 1.0 (build 1)", which are the `versionName` and `versionCode` in `build.gradle.kts`; one plain sentence, "Tap a phone number and it opens as a WhatsApp chat."; "Made by Sahil Saleem", a link to https://sahilsaleem.com; Privacy policy; Send feedback, an email address, never a phone number; Open-source licences; and the GitHub mark with a "go out" arrow for the public repo. A small line after that says the app is not made by or connected to WhatsApp. There is **no Ziina or support link**: that is for Suede Cam and Meterkat only, and never in an iOS build. It opens from the info button in the top row, or from the **About** row on Home, which is this app's Settings. It is a tall bottom sheet over Home, not a new page (D11).
-23. **Open-source licences** (`licences`). Opened from About, replacing its content, with **Back** pinned at the bottom. Lists the app's own GPL-3.0, then Archivo (SIL OFL 1.1), Material Components (Apache-2.0), AndroidX (Apache-2.0) and the Gradle wrapper (Apache-2.0). The list is a draft: it must be regenerated from the real dependencies at build time.
+23. **Open-source licences** (`licences`). Opened from About, replacing its content. **Back** (a chevron and the word) is at the top left. A plain **Close** text button is at the bottom. Lists the app's own GPL-3.0, then Archivo (SIL OFL 1.1), Material Components (Apache-2.0), AndroidX (Apache-2.0) and the Gradle wrapper (Apache-2.0). The list is a draft: it must be regenerated from the real dependencies at build time.
 
 Two addresses in About are not decided here. The feedback address in the prototype is `hello@sahilsaleem.com`, the public contact address on his site. The privacy policy needs a page to point at. The app collects nothing and makes no network calls of its own (it hands a `wa.me` link to WhatsApp or a browser), so the page can be short, but it has to exist first. Neither is proven.
 

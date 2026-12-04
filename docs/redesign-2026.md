@@ -2,6 +2,8 @@
 
 Status: proposed for Sahil's review, 3 December 2026. Revised 4 December 2026 for his round 3 rules (see "Design-system rules").
 
+**This is a steer for the lead, not a spec.** Take the recommended default on each decision tag, and polish beyond the prototype where it helps. Nothing here is a hard rule. (Sahil, 2026-12-05.)
+
 This proposal brings Open in WhatsApp into Sahil's personal brand (direction H, the same system as sahilsaleem.com). It is design only. This PR adds this document and a clickable prototype. It changes no app code, builds nothing and uploads nothing to a store.
 
 **No implementation starts until Sahil agrees this design and says go.** Agreeing the document is not a go.

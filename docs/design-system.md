@@ -26,7 +26,7 @@ Archivo is bundled for offline use. Headings use the font's 62% width, weight 90
 | Examples | Large title, muted instruction, roomy number rows | Tap a row to fill preview; no creation action |
 | Help | Large title, three subordinate topics | One pinned Open Android settings |
 | About | Large app title and icon, muted version, plain link rows | Informational; Close only |
-| Privacy | Large title, two short paragraphs | Informational; Close only |
+| Privacy | Opens the app-specific policy on sahilsaleem.com | External browser link |
 | Licences | Large title, one row per dependency or tool | Open licence detail; Close only |
 | Archivo licence | Large title, scrollable licence text | Informational; Close only |
 | Redirect errors | Large specific error, reason, smaller recovery explanation | One pinned Call instead when a dialler exists; Close otherwise |

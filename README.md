@@ -29,7 +29,8 @@ code is only added when the number is clearly local.
 The country code defaults to `971` and can be changed on the app's main screen,
 which also has a live preview for checking a number before you trust it. The preview
 explains each conversion and uses the code you typed, even before you save.
-Help, examples, privacy and licences open in sheets from this one Settings screen.
+Help, examples, About and licences open in sheets from this one Settings screen.
+About links to the app's privacy page and sends feedback to support@sahilsaleem.com.
 The app uses its brand palette in light and dark mode, with bundled offline fonts.
 
 ## Install

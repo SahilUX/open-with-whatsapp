@@ -174,17 +174,11 @@ class SettingsActivity : AppCompatActivity() {
             ui.add(body, ui.text("Version ${versionLabel()}", 14, secondary = true))
             ui.add(body, ui.text("Tap a phone number and it opens as a WhatsApp chat."))
             link(body, "Made by Sahil Saleem ↗", "https://sahilsaleem.com")
-            ui.row(body, "Privacy policy →") { privacySheet() }
-            link(body, "Send feedback ↗", "mailto:hello@sahilsaleem.com?subject=Open%20in%20WhatsApp")
+            link(body, "Privacy policy ↗", "https://sahilsaleem.com/apps/open-with-whatsapp/privacy")
+            link(body, "Send feedback ↗", "mailto:support@sahilsaleem.com?subject=Open%20in%20WhatsApp")
             ui.row(body, "Open-source licences →") { licencesSheet() }
             link(body, "Source on GitHub ↗", "https://github.com/SahilUX/open-with-whatsapp")
             ui.add(body, ui.text("Not made by or connected to WhatsApp.", 14, secondary = true))
-        }
-    }
-    private fun privacySheet() {
-        ui.sheet("Your number stays yours") { body, _ ->
-            ui.add(body, ui.text("This app has no analytics, accounts, ads or network permission. It saves only your country code on this device."))
-            ui.add(body, ui.text("Previewing a number stays on your phone. Opening a chat passes the number to WhatsApp or your browser through a wa.me link. Their privacy policies apply there."), 16)
         }
     }
     private fun licencesSheet() {

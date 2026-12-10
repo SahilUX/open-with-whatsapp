@@ -11,8 +11,8 @@ android {
         applicationId = "com.sahil.openwithwhatsapp"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
     }
 
     val releaseKeystorePath = System.getenv("KEYSTORE_PATH")
@@ -54,5 +54,23 @@ android {
 
 dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.android.material:material:1.12.0")
     testImplementation("junit:junit:4.13.2")
 }
+
+// Ship the actual resolved runtime inventory beside the licence notices.
+val licenceAssets = layout.buildDirectory.dir("generated/licenceAssets")
+android.sourceSets.getByName("main").assets.srcDir(licenceAssets)
+val generateDependencyInventory by tasks.registering {
+    inputs.files(configurations.getByName("releaseRuntimeClasspath"))
+    outputs.dir(licenceAssets)
+    doLast {
+        val entries = configurations.getByName("releaseRuntimeClasspath")
+            .resolvedConfiguration.resolvedArtifacts
+            .map { it.moduleVersion.id.toString() }.distinct().sorted()
+        val output = licenceAssets.get().file("dependencies.txt").asFile
+        output.parentFile.mkdirs()
+        output.writeText(entries.joinToString("\n"))
+    }
+}
+tasks.named("preBuild").configure { dependsOn(generateDependencyInventory) }

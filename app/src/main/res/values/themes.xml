@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.OpenWithWhatsApp" parent="Theme.AppCompat.DayNight.DarkActionBar" />
-
-    <!-- The redirect activity finishes inside onCreate, so it must never draw. -->
-    <style name="Theme.Invisible" parent="Theme.AppCompat.DayNight">
+    <style name="Theme.OpenWithWhatsApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_ink</item>
+        <item name="colorOnPrimary">@color/brand_ground</item>
+        <item name="colorSurface">@color/brand_ground</item>
+        <item name="colorOnSurface">@color/brand_ink</item>
+        <item name="android:fontFamily">@font/archivo_body</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:windowBackground">@color/brand_ground</item>
+    </style>
+    <style name="Theme.Invisible" parent="Theme.OpenWithWhatsApp">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>

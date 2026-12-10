@@ -7,7 +7,8 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 - `app/src/main/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizer.kt`: all number rewriting. Pure Kotlin, no Android types, unit tested.
 - `RedirectActivity.kt`: invisible activity registered for `tel:` links (`ACTION_VIEW` and `ACTION_DIAL`, not `ACTION_CALL`).
 - `WhatsApp.kt`: builds the `wa.me` intent and prefers the WhatsApp app over a browser.
-- `Settings.kt`, `SettingsActivity.kt`: default country code (`971`) and the preview field.
+- `Settings.kt`, `SettingsActivity.kt`: default country code (`971`), live preview and detail sheets.
+- `BrandUi.kt`: shared brand Views and bottom sheets. `docs/design-system.md` records the page rules.
 - `app/src/test/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizerTest.kt`: the unit tests (JUnit 4).
 - `.github/workflows/release.yml`: pushing a `v*` tag builds a signed release APK and attaches it to a GitHub Release. The signing key lives in repository secrets; it is never in the repo.
 
@@ -23,7 +24,7 @@ export JAVA_HOME=<a JDK 17>
 
 Without `KEYSTORE_PATH` set, `assembleRelease` signs with the debug key, so a local APK can't update one built by the release workflow.
 
-Not run: nobody has run either command on the machine this file was written on, because it has a JDK 21 and no Android SDK. The commands above come from `README.md` and `app/build.gradle.kts`, and they are unverified here. Whoever runs them first on a machine with the SDK should correct this section.
+Verified with JDK 17 and Android SDK 34: `./gradlew test assembleRelease --no-daemon --max-workers=2`. The unit suite covers normalisation and preview explanations. Local release builds use debug signing unless release signing variables are supplied.
 
 ## Conventions
 

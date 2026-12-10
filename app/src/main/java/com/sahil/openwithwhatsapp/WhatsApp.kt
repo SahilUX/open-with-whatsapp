@@ -11,6 +11,12 @@ object WhatsApp {
     /** Consumer WhatsApp first, then WhatsApp Business. Must match <queries> in the manifest. */
     private val PACKAGES = listOf("com.whatsapp", "com.whatsapp.w4b")
 
+    fun destination(context: Context): String = when {
+        context.isInstalled("com.whatsapp") -> "Chats open in WhatsApp"
+        context.isInstalled("com.whatsapp.w4b") -> "Chats open in WhatsApp Business"
+        else -> "WhatsApp not found. Links open in your browser."
+    }
+
     fun chatIntent(context: Context, digits: String): Intent? {
         val uri = Uri.parse("https://wa.me/$digits")
         val installed = PACKAGES.firstOrNull { context.isInstalled(it) }

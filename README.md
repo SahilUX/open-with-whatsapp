@@ -24,10 +24,13 @@ code is only added when the number is clearly local.
 | `0044 7911 123456` | `wa.me/447911123456` |
 | `+971 (0) 50 123 4567` | `wa.me/971501234567` |
 | `+971 4 222 3333,,101` | `wa.me/97142223333` |
-| `999`, `*100#` | Nothing — shows an error |
+| `999`, `*100#` | An error sheet with Call instead |
 
 The country code defaults to `971` and can be changed on the app's main screen,
-which also has a preview box for checking a number before you trust it.
+which also has a live preview for checking a number before you trust it. The preview
+explains each conversion and uses the code you typed, even before you save.
+Help, examples, privacy and licences open in sheets from this one Settings screen.
+The app uses its brand palette in light and dark mode, with bundled offline fonts.
 
 ## Install
 
@@ -64,7 +67,8 @@ echo "sdk.dir=/opt/homebrew/share/android-commandlinetools" > local.properties
   `ACTION_CALL` — that would need the `CALL_PHONE` permission and make the app
   look like a dialer replacement.
 - Pick "Just once" in the chooser, not "Always", or every phone number tap goes
-  to WhatsApp and you can't call anyone. Undo via Settings → Apps → Default apps.
+  to this app. Help opens Android settings so you can clear its defaults.
+  On an error, **Call instead** opens your dialler with the number ready. It never places a call.
 - If you have a cloned WhatsApp, Android will ask which copy to use. Both clones
   share the package name `com.whatsapp` and only differ by user profile, so no
   app can make that choice for you.
@@ -76,7 +80,8 @@ echo "sdk.dir=/opt/homebrew/share/android-commandlinetools" > local.properties
 | `PhoneNumberNormalizer.kt` | All the number rewriting. Pure Kotlin, unit tested. |
 | `RedirectActivity.kt` | Invisible activity registered for `tel:` links. |
 | `WhatsApp.kt` | Builds the `wa.me` intent, prefers the app over a browser. |
-| `SettingsActivity.kt` | Country code and the preview field. |
+| `SettingsActivity.kt` | Country code, live preview, Help and About sheets. |
+| `BrandUi.kt` | Brand typography, rows, buttons and scrollable sheets. |
 
 ## License
 

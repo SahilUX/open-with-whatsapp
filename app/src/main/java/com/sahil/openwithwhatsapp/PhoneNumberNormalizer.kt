@@ -21,24 +21,38 @@ object PhoneNumberNormalizer {
 
     sealed interface Result {
         /** Digits only, ready to drop into a wa.me link. */
-        data class Ok(val digits: String) : Result
+        data class Ok(val digits: String, val notes: List<String> = emptyList()) : Result
         data class Invalid(val reason: String) : Result
     }
 
     fun normalize(raw: String, defaultCountryCode: String): Result {
         // Drop DTMF extensions: "+97142223333,,101" dials an extension we can't use.
+        val notes = mutableListOf<String>()
         var input = raw.trim()
         val extension = input.indexOfFirst { it == ',' || it == ';' }
-        if (extension >= 0) input = input.substring(0, extension)
+        if (extension >= 0) {
+            input = input.substring(0, extension)
+            notes += "Dropped the extension"
+        }
 
         // "+971 (0) 50 123 4567" -- the bracketed trunk zero is not part of the number.
-        input = input.replace(Regex("""\(\s*0\s*\)"""), "")
+        val withoutBracketZero = input.replace(Regex("""\(\s*0\s*\)"""), "")
+        if (withoutBracketZero != input) notes += "Removed the bracketed trunk zero"
+        input = withoutBracketZero
 
         val isExplicitlyInternational = input.startsWith("+")
         val digits = input.filter(Char::isDigit)
         if (digits.isEmpty()) return Result.Invalid("no digits in \"$raw\"")
 
         val countryCode = defaultCountryCode.filter(Char::isDigit)
+
+        when {
+            isExplicitlyInternational -> notes += "Kept the country code"
+            digits.startsWith("00") -> notes += "Changed 00 to international format"
+            digits.startsWith("0") -> notes += "Swapped the leading 0 for +$countryCode"
+            digits.length >= BARE_INTERNATIONAL_LENGTH -> notes += "Kept the country code"
+            else -> notes += "Added +$countryCode"
+        }
 
         val international = when {
             isExplicitlyInternational -> digits
@@ -52,6 +66,7 @@ object PhoneNumberNormalizer {
         // but E.164 never keeps it.
         val cleaned =
             if (countryCode.isNotEmpty() && international.startsWith("${countryCode}0")) {
+                notes += "Removed the trunk zero after +$countryCode"
                 countryCode + international.drop(countryCode.length + 1)
             } else {
                 international
@@ -60,7 +75,7 @@ object PhoneNumberNormalizer {
         return when {
             cleaned.length < MIN_DIGITS -> Result.Invalid("\"$raw\" is too short to be a mobile number")
             cleaned.length > MAX_DIGITS -> Result.Invalid("\"$raw\" is too long to be a phone number")
-            else -> Result.Ok(cleaned)
+            else -> Result.Ok(cleaned, notes.toList())
         }
     }
 }

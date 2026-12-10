@@ -79,4 +79,32 @@ class PhoneNumberNormalizerTest {
     fun `over-long input is rejected`() {
         assertInvalid("+1234567890123456789")
     }
+    @Test
+    fun `preview explains each conversion without changing its digits`() {
+        val cases = mapOf(
+            "050 123 4567" to "Swapped the leading 0 for +971",
+            "501234567" to "Added +971",
+            "+44 7700 900123" to "Kept the country code",
+            "0044 7700 900123" to "Changed 00 to international format",
+            "+971 (0) 50 123 4567" to "Removed the bracketed trunk zero",
+            "+971 050 123 4567" to "Removed the trunk zero after +971",
+            "+971 4 222 3333,,101" to "Dropped the extension",
+            "+971 4 222 3333;101" to "Dropped the extension"
+        )
+        cases.forEach { (raw, expected) ->
+            val result = normalize(raw)
+            assertTrue(result is PhoneNumberNormalizer.Result.Ok)
+            if (result is PhoneNumberNormalizer.Result.Ok) assertTrue("$raw: ${result.notes}", expected in result.notes)
+        }
+    }
+
+    @Test
+    fun `preview notes use the edited country code`() {
+        val result = normalize("050 123 4567", "966")
+        assertTrue(result is PhoneNumberNormalizer.Result.Ok)
+        if (result is PhoneNumberNormalizer.Result.Ok) {
+            assertEquals("966501234567", result.digits)
+            assertEquals(listOf("Swapped the leading 0 for +966"), result.notes)
+        }
+    }
 }

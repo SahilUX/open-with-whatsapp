@@ -26,10 +26,10 @@ code is only added when the number is clearly local.
 | `+971 4 222 3333,,101` | `wa.me/97142223333` |
 | `999`, `*100#` | An error sheet with Call instead |
 
-The country code defaults to `971` and can be changed on the app's main screen,
-which also has a live preview for checking a number before you trust it. The preview
-explains each conversion and uses the code you typed, even before you save.
-Help, examples, About and licences open in sheets from this one Settings screen.
+The app's home screen has a live preview for checking a number before you trust it,
+with examples to try. The country code defaults to `971` and is changed in Settings
+(the gear at the top right), which also holds Help and About. While you edit the code,
+Settings shows what a local number will open, before you save.
 About links to the app's privacy page and sends feedback to support@sahilsaleem.com.
 The app uses its brand palette in light and dark mode, with bundled offline fonts.
 
@@ -81,8 +81,10 @@ echo "sdk.dir=/opt/homebrew/share/android-commandlinetools" > local.properties
 | `PhoneNumberNormalizer.kt` | All the number rewriting. Pure Kotlin, unit tested. |
 | `RedirectActivity.kt` | Invisible activity registered for `tel:` links. |
 | `WhatsApp.kt` | Builds the `wa.me` intent, prefers the app over a browser. |
-| `SettingsActivity.kt` | Country code, live preview, Help and About sheets. |
-| `BrandUi.kt` | Brand typography, rows, buttons and scrollable sheets. |
+| `HomeActivity.kt` | Home: the live preview and examples. Launched through the `.SettingsActivity` alias. |
+| `AppSettingsActivity.kt` | Settings: the country code with a pinned Save, Help and About rows. |
+| `AboutActivity.kt` | The standard About page and the licences. |
+| `BrandUi.kt` | The standard components: top bar, titles, fields, rows, buttons and sheets. |
 
 ## License
 

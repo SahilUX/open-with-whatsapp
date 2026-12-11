@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand colours only: no dynamic colour. Material roles are mapped from the 1f.0 tokens. -->
     <style name="Theme.OpenWithWhatsApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/brand_ink</item>
-        <item name="colorOnPrimary">@color/brand_ground</item>
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorSecondaryContainer">@color/brand_accent</item>
+        <item name="colorOnSecondaryContainer">@color/brand_on_accent</item>
         <item name="colorSurface">@color/brand_ground</item>
         <item name="colorOnSurface">@color/brand_ink</item>
-        <item name="android:fontFamily">@font/archivo_body</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorOnSurfaceVariant">@color/brand_muted</item>
+        <item name="colorSurfaceContainer">@color/brand_surface</item>
+        <item name="colorError">@color/brand_danger</item>
+        <item name="colorControlActivated">@color/brand_ink</item>
+        <item name="android:fontFamily">@font/archivo_regular</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="android:windowBackground">@color/brand_ground</item>
     </style>

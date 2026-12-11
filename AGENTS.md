@@ -7,8 +7,9 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 - `app/src/main/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizer.kt`: all number rewriting. Pure Kotlin, no Android types, unit tested.
 - `RedirectActivity.kt`: invisible activity registered for `tel:` links (`ACTION_VIEW` and `ACTION_DIAL`, not `ACTION_CALL`).
 - `WhatsApp.kt`: builds the `wa.me` intent and prefers the WhatsApp app over a browser.
-- `Settings.kt`, `SettingsActivity.kt`: default country code (`971`), live preview and detail sheets.
-- `BrandUi.kt`: shared brand Views and bottom sheets. `docs/design-system.md` records the page rules.
+- `Settings.kt`: the stored default country code (`971`).
+- `HomeActivity.kt` (home and live preview; the launcher entry is the `.SettingsActivity` alias, kept so pinned icons survive updates), `AppSettingsActivity.kt` (country code, Help, About rows), `AboutActivity.kt`.
+- `BrandUi.kt`: the standard components every page uses. `docs/design-system.md` maps them to sahilsaleem.com design.md 1e and 1f; build new UI from them, not by hand.
 - `app/src/test/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizerTest.kt`: the unit tests (JUnit 4).
 - `.github/workflows/release.yml`: pushing a `v*` tag builds a signed release APK and attaches it to a GitHub Release. The signing key lives in repository secrets; it is never in the repo.
 

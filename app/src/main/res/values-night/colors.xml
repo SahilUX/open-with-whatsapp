@@ -1,4 +1,10 @@
 <resources>
     <color name="brand_ground">#111111</color>
     <color name="brand_ink">#FFFFFF</color>
+    <color name="brand_muted">#BDBDBD</color>
+    <color name="brand_surface">#242424</color>
+    <color name="brand_raised">#1E1E1E</color>
+    <color name="brand_primary">#FFFFFF</color>
+    <color name="brand_on_primary">#111111</color>
+    <color name="brand_danger">#FF6B7D</color>
 </resources>

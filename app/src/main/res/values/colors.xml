@@ -1,5 +1,14 @@
 <resources>
+    <!-- Brand tokens, sahilsaleem.com design.md 1f.0. Dark values in values-night. -->
     <color name="brand_ground">#FFFFFF</color>
     <color name="brand_ink">#111111</color>
-    <color name="launcher_background">#111111</color>
+    <color name="brand_muted">#555555</color>
+    <color name="brand_surface">#F0F0F0</color>
+    <color name="brand_raised">#FFFFFF</color>
+    <color name="brand_primary">#111111</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_danger">#C8102E</color>
+    <color name="brand_accent">#C6E33A</color>
+    <color name="brand_on_accent">#111111</color>
+    <color name="launcher_background">#C6E33A</color>
 </resources>

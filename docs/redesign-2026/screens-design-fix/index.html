@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system fix</title>
+<style>
+:root{--ground:#fff;--ink:#111;--muted:#555;--surface:#f0f0f0}
+@media (prefers-color-scheme:dark){:root{--ground:#111;--ink:#fff;--muted:#bdbdbd;--surface:#242424}}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:40px;line-height:1;margin:8px 0 12px}
+h2{font-size:22px;margin:48px 0 4px}
+p{color:var(--muted);max-width:720px;margin:4px 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}
+figure{margin:0}
+img{width:100%;border-radius:14px;background:var(--surface);display:block}
+figcaption{font-size:14px;color:var(--muted);padding:6px 2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Open in WhatsApp: design system fix</h1>
+<p>Version 2.0.1 (before) and 2.1.0 (after), captured on a Pixel 9 emulator (Android 37.2) in light and dark. The launcher icon and app tile rows are rendered from the app's own drawables, since the emulator has no launcher.</p>
+<div id="screens"></div>
+</main>
+<script>
+const pages = [
+  ['Home', 'One title, one hero (the preview), small muted section heading, Settings icon in the Material top bar. No pinned button.', 'home', 'home'],
+  ['Country code: now its own Settings page', 'The field, examples and an always-disabled Save shared the home scroll. Now Settings holds the 1f field, Help and About rows, and Save is pinned there.', 'home-lower', 'settings'],
+  ['Settings with an edited code', 'Save is enabled only when the code changes, and the line above says what it will do. Focus ring per 1f.12.', 'home-lower', 'settings-edited'],
+  ['Try an example', 'Standard sheet: grabber, rows with what each number opens, Done centred.', 'examples', 'examples'],
+  ['Help', 'Topic headings are small and muted under the sheet title. The CTA, then Done.', 'help', 'help'],
+  ['About', 'The standard About page (1f.15), with Support my work. The tile keeps its fill in dark mode.', 'about', 'about'],
+  ['Open-source licences', 'Before: reached as text links inside the About sheet. After: a sheet of standard rows.', 'about', 'licences'],
+  ['Redirect error', 'Specific title, reason, Call instead, then Cancel centred.', 'error', 'error'],
+];
+const root = document.querySelector('#screens');
+for (const [title, note, before, after] of pages) {
+  let html = `<section><h2>${title}</h2><p>${note}</p><div class="pair">`;
+  for (const mode of ['light', 'dark']) {
+    html += `<figure><img loading="lazy" src="before-${before}-${mode}.png" alt="Before, ${title}, ${mode}"><figcaption>Before · ${mode}</figcaption></figure>`;
+    html += `<figure><img loading="lazy" src="after-${after}-${mode}.png" alt="After, ${title}, ${mode}"><figcaption>After · ${mode}</figcaption></figure>`;
+  }
+  root.insertAdjacentHTML('beforeend', html + '</div></section>');
+}
+root.insertAdjacentHTML('beforeend', `<section><h2>Launcher icon</h2><p>Before: black tile, the S. moved inward. After: 1f.16 lime tile, the whole artwork scaled so the S. clears the mask in place. Circle and rounded-square masks on light and dark wallpapers.</p><div class="pair"><figure><img src="before-launcher-icon.png" alt="Launcher icon before"><figcaption>Before</figcaption></figure><figure><img src="after-launcher-icon.png" alt="Launcher icon after"><figcaption>After</figcaption></figure></div></section>
+<section><h2>In-app tile</h2><p>On white and on #111. Before, the black tile vanished on the dark ground and the S. floated.</p><div class="pair"><figure><img src="before-app-tile.png" alt="App tile before"><figcaption>Before</figcaption></figure><figure><img src="after-app-tile.png" alt="App tile after"><figcaption>After</figcaption></figure></div></section>`);
+</script>
+</body>
+</html>

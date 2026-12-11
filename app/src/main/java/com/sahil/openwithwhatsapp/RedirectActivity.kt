@@ -67,10 +67,10 @@ class RedirectActivity : AppCompatActivity() {
             try { startActivity(it); finish() }
             catch (_: ActivityNotFoundException) { showError("Dialler unavailable", "Open your Phone app to dial this number.", null) }
         } }
-        errorSheet = ui.sheet(title, primary) { body, _ ->
+        errorSheet = ui.sheet(title, primary, dismissLabel = if (primary != null) "Cancel" else "Done") { body, _ ->
             ui.add(body, ui.text(reason))
-            if (number != null) ui.add(body, ui.text("Your dialler opens with the number ready. This app never places a call.", 14, secondary = true))
-            if (number != null && dial == null) ui.add(body, ui.text("No dialler is available. Open your Phone app to call.", 14, secondary = true))
+            if (number != null && dial != null) ui.add(body, ui.text("Your dialler opens with the number ready. This app never places a call.", BrandUi.Type.Detail, ui.muted), top = 12)
+            if (number != null && dial == null) ui.add(body, ui.text("No dialler is available. Open your Phone app to call.", BrandUi.Type.Detail, ui.muted), top = 12)
         }.apply { setOnDismissListener { finish() } }
     }
 }

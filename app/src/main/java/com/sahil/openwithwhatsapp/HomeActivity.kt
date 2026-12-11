@@ -34,7 +34,7 @@ class HomeActivity : AppCompatActivity() {
             setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
         }
         page.toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == SETTINGS) startActivity(Intent(this, AppSettingsActivity::class.java))
+            if (item.itemId == SETTINGS) openSettings()
             item.itemId == SETTINGS
         }
         val body = page.body
@@ -59,9 +59,13 @@ class HomeActivity : AppCompatActivity() {
 
         ui.sectionHeading(body, "How it works")
         ui.add(body, ui.text("1. Tap a phone number in any app.\n2. Choose Open in WhatsApp, then Just once.\n3. The chat opens. No contact to save."))
-        codeAction = ui.textAction("") { startActivity(Intent(this, AppSettingsActivity::class.java)) }
+        codeAction = ui.textAction("") { openSettings() }
         body.addView(codeAction, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = ui.dp(12); leftMargin = ui.dp(6) })
     }
+
+    /** Settings previews the number typed here against the code being edited, before it is saved. */
+    private fun openSettings() = startActivity(Intent(this, AppSettingsActivity::class.java)
+        .putExtra(AppSettingsActivity.EXTRA_NUMBER, number.text.toString()))
 
     override fun onResume() {
         super.onResume()
@@ -85,15 +89,18 @@ class HomeActivity : AppCompatActivity() {
     /** The hero block: accent fill with `#111` text in both themes (1a rule 3); amber when the number won't open. */
     private fun show(headline: String, detail: String, fill: Int) {
         val text = SpannableStringBuilder(headline)
-        text.setSpan(AbsoluteSizeSpan(24, true), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.setSpan(AbsoluteSizeSpan(sp(24), false), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         ui.font(BrandUi.Type.Name)?.let { text.setSpan(TypefaceSpanCompat(it), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
         val start = text.length
         text.append("\n").append(detail)
-        text.setSpan(AbsoluteSizeSpan(14, true), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.setSpan(AbsoluteSizeSpan(sp(14), false), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         result.text = text
         result.background = ui.rounded(fill, 22f)
         result.setTextColor(0xFF111111.toInt())
     }
+
+    private fun sp(value: Int) = android.util.TypedValue.applyDimension(
+        android.util.TypedValue.COMPLEX_UNIT_SP, value.toFloat(), resources.displayMetrics).toInt()
 
     private fun examplesSheet() {
         ui.sheet("Try an example") { body, dialog ->

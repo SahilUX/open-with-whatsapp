@@ -271,7 +271,7 @@ class BrandUi(val context: Context) {
             this.hint = hint
             setHintTextColor(muted)
             isSingleLine = true
-            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            if (android.os.Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
             if (maxLength != null) filters = arrayOf(InputFilter.LengthFilter(maxLength))
             labelView.labelFor = View.generateViewId().also { id = it }
             ViewCompat.setAccessibilityDelegate(this, object : androidx.core.view.AccessibilityDelegateCompat() {
@@ -313,8 +313,9 @@ class BrandUi(val context: Context) {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         @Suppress("DEPRECATION")
         window.statusBarColor = ground
+        // Before API 26 the navigation buttons can't be dark, so a light bar would hide them.
         @Suppress("DEPRECATION")
-        window.navigationBarColor = ground
+        if (android.os.Build.VERSION.SDK_INT >= 26 || dark) window.navigationBarColor = ground
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = !dark
             isAppearanceLightNavigationBars = !dark
@@ -379,10 +380,16 @@ class BrandUi(val context: Context) {
         val noteView = text(note ?: "", Type.Detail, muted).apply { gravity = Gravity.CENTER }
         page.dock.addView(noteView, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
         val button = cta(label, action)
-        page.dock.addView(FrameLayout(context).apply {
-            addView(button, FrameLayout.LayoutParams(-1, -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
-        }, LinearLayout.LayoutParams(-1, -2))
-        (button.layoutParams as FrameLayout.LayoutParams).width = -1
+        // Full width up to 560, centred (1f.5).
+        val frame = object : FrameLayout(context) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                val width = minOf(MeasureSpec.getSize(widthMeasureSpec), dp(560))
+                (button.layoutParams as LayoutParams).width = width
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+            }
+        }
+        frame.addView(button, FrameLayout.LayoutParams(-1, -2).apply { gravity = Gravity.CENTER_HORIZONTAL })
+        page.dock.addView(frame, LinearLayout.LayoutParams(-1, -2))
         page.dock.visibility = View.VISIBLE
         ViewCompat.requestApplyInsets(page.root)
         return button to noteView
@@ -437,7 +444,7 @@ class BrandUi(val context: Context) {
                 window.setDimAmount(scrimAlpha)
                 // The sheet runs into the navigation bar, so the bar takes the sheet's `raised` fill.
                 @Suppress("DEPRECATION")
-                window.navigationBarColor = raised
+                if (android.os.Build.VERSION.SDK_INT >= 26 || dark) window.navigationBarColor = raised
                 WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !dark
             }
             dialog.behavior.skipCollapsed = true

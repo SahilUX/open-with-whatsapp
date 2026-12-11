@@ -66,11 +66,13 @@ class AppSettingsActivity : AppCompatActivity() {
         val changed = code != Settings.countryCode(this)
         save.isEnabled = changed
         saveNote.text = if (changed) "Local numbers will get +$code" else "Change the code to save it"
-        val example = "050 123 4567"
-        helper.text = when (val r = PhoneNumberNormalizer.normalize(example, code)) {
-            is PhoneNumberNormalizer.Result.Ok -> "A local number gets this code, so $example opens wa.me/${r.digits}. Numbers with a country code keep theirs. Empty uses +971."
-            is PhoneNumberNormalizer.Result.Invalid -> "A local number gets this code. Numbers with a country code keep theirs. Empty uses +971."
+        val typed = intent.getStringExtra(EXTRA_NUMBER)?.trim().orEmpty()
+        val example = typed.ifEmpty { "050 123 4567" }
+        val preview = when (val r = PhoneNumberNormalizer.normalize(example, code)) {
+            is PhoneNumberNormalizer.Result.Ok -> "With +$code, $example opens wa.me/${r.digits}."
+            is PhoneNumberNormalizer.Result.Invalid -> "$example won't open: ${r.reason}."
         }
+        helper.text = "A local number gets this code. Numbers with a country code keep theirs. Empty uses +971. $preview"
     }
 
     private fun helpSheet() {
@@ -93,6 +95,10 @@ class AppSettingsActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("country", country.text.toString())
         super.onSaveInstanceState(outState)
+    }
+
+    companion object {
+        const val EXTRA_NUMBER = "number"
     }
 }
 

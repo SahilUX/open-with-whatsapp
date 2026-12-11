@@ -12,7 +12,7 @@ When this file and design.md disagree, design.md wins and this file is fixed. [r
 - **Accent:** lime `#C6E33A`, with `#111111` on it in both themes. It fills the preview block (the home hero) and the icon tile. Lime on white is too light for a text-sized tint (1.45 to 1), so the native top bar's icons and the text caret are `ink`, as 1f.3 specifies for Compose, and lime never carries text or an edge on white.
 - **Glyph:** the dial arc, two dots and the arrow, with the "S." from the approved icon, unchanged.
 - **Brand colours only.** No dynamic colour, no "Use system colors". The app follows the device's light or dark setting, always in the brand palette. It has no Appearance control.
-- **Support link:** "Support my work" (Ziina) on About, after GitHub, as Sahil asked for this app.
+- **Support link:** "Support my work" (Ziina) on About, after GitHub. Sahil asked for it on 2026-12-11 when he reviewed v2.0.1, which overrides the "no support link" line in redesign-2026.md.
 - **Legal line:** "Not made by or connected to WhatsApp."
 
 ## Components

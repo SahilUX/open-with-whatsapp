@@ -51,7 +51,7 @@ The successful redirect stays invisible. Android owns the chooser and the launch
 
 ## Icon
 
-1f.16's light variant everywhere: a lime tile with the glyph and "S." in `#111111`. In the app the tile is the same in light and dark, so it never disappears on a dark ground. The adaptive launcher icon has a lime background, and the foreground is the whole 88 grid artwork scaled to 0.59 about the centre, so the "S." sits inside the 66 safe circle in its original place. The monochrome layer is the same artwork without the tile. The website's own copy of this app's icon (`public/icons/apps/open-with-whatsapp.svg`) still has the earlier black tile.
+1f.16's light variant everywhere: a lime tile with the glyph and "S." in `#111111`. In the app the tile is the same in light and dark, so it never disappears on a dark ground. The adaptive launcher icon has a lime background, and the foreground is the whole 88 grid artwork scaled to 0.52 about the centre of the 108 canvas (`translate(54 54) scale(0.52) translate(-44 -44)`), so the "S." stays in its original place on the artwork and clears the 66 safe circle by about 3% of the icon's width, the fleet minimum. The pre-Android 8 icon (`mipmap/ic_launcher.xml`) keeps the full-bleed tile and scales the same artwork to 0.64 about the centre of its 88 grid, the size it appears inside an adaptive icon's visible 72. The monochrome layer is the same artwork without the tile. The website's own copy of this app's icon (`public/icons/apps/open-with-whatsapp.svg`) still has the earlier black tile.
 
 ## Behaviour retained
 

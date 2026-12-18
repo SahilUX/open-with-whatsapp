@@ -15,7 +15,7 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 
 ## Build and test
 
-Needs JDK 17 and the Android SDK (platform 34, build tools 34.0.0). Gradle is 8.7 through the wrapper; the Android Gradle plugin is 8.5.2 and Kotlin 1.9.24. `README.md` lists the Homebrew setup commands.
+Needs JDK 17 and the Android SDK (platform 34, build tools 34.0.0). Gradle is 8.14.9 through the wrapper; the Android Gradle plugin is 8.7.3 (the newest that still builds with build tools 34.0.0) and Kotlin 1.9.24. `README.md` lists the Homebrew setup commands.
 
 ```sh
 export JAVA_HOME=<a JDK 17>

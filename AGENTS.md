@@ -25,7 +25,7 @@ export JAVA_HOME=<a JDK 17>
 
 Without `KEYSTORE_PATH` set, `assembleRelease` signs with the debug key, so a local APK can't update one built by the release workflow.
 
-Verified with JDK 17 and Android SDK 36: `./gradlew test assembleRelease --no-daemon --max-workers=2`. The unit suite covers normalisation and preview explanations. Local release builds use debug signing unless release signing variables are supplied.
+Verified with JDK 17 and Android SDK 36: `./gradlew test assembleRelease --no-daemon --max-workers=2`. The unit tests run on the debug variant and cover normalisation and preview explanations. Local release builds use debug signing unless release signing variables are supplied.
 
 ## Conventions
 

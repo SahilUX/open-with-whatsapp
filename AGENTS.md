@@ -15,7 +15,7 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 
 ## Build and test
 
-Needs JDK 17 and the Android SDK (platform 34, build tools 34.0.0). Gradle is 8.14.9 through the wrapper; the Android Gradle plugin is 8.7.3 (the newest that still builds with build tools 34.0.0) and Kotlin 1.9.24. `README.md` lists the Homebrew setup commands.
+Needs JDK 17 and the Android SDK (platform 36, build tools 36.0.0). Gradle is 9.9.4 through the wrapper and the Android Gradle plugin is 9.5.3, which compiles Kotlin itself with its default Kotlin 2.2.10, so there is no separate Kotlin plugin. `compileSdk` is 36; `targetSdk` stays 34 until the edge-to-edge and back behaviour of 35 and 36 has been checked on a device. `README.md` lists the Homebrew setup commands.
 
 ```sh
 export JAVA_HOME=<a JDK 17>
@@ -25,7 +25,7 @@ export JAVA_HOME=<a JDK 17>
 
 Without `KEYSTORE_PATH` set, `assembleRelease` signs with the debug key, so a local APK can't update one built by the release workflow.
 
-Verified with JDK 17 and Android SDK 34: `./gradlew test assembleRelease --no-daemon --max-workers=2`. The unit suite covers normalisation and preview explanations. Local release builds use debug signing unless release signing variables are supplied.
+Verified with JDK 17 and Android SDK 36: `./gradlew test assembleRelease --no-daemon --max-workers=2`. The unit suite covers normalisation and preview explanations. Local release builds use debug signing unless release signing variables are supplied.
 
 ## Conventions
 

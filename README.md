@@ -58,7 +58,7 @@ On a fresh machine:
 brew install openjdk@17
 brew install --cask android-commandlinetools
 yes | sdkmanager --licenses
-sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 echo "sdk.dir=/opt/homebrew/share/android-commandlinetools" > local.properties
 ```
 

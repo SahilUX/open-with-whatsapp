@@ -1,11 +1,12 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
     namespace = "com.sahil.openwithwhatsapp"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.sahil.openwithwhatsapp"
@@ -46,10 +47,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 }
 
 dependencies {
@@ -59,18 +56,26 @@ dependencies {
 }
 
 // Ship the actual resolved runtime inventory beside the licence notices.
-val licenceAssets = layout.buildDirectory.dir("generated/licenceAssets")
-android.sourceSets.getByName("main").assets.srcDir(licenceAssets)
-val generateDependencyInventory by tasks.registering {
-    inputs.files(configurations.getByName("releaseRuntimeClasspath"))
-    outputs.dir(licenceAssets)
-    doLast {
-        val entries = configurations.getByName("releaseRuntimeClasspath")
-            .resolvedConfiguration.resolvedArtifacts
-            .map { it.moduleVersion.id.toString() }.distinct().sorted()
-        val output = licenceAssets.get().file("dependencies.txt").asFile
-        output.parentFile.mkdirs()
-        output.writeText(entries.joinToString("\n"))
+abstract class DependencyInventoryTask : DefaultTask() {
+    @get:Input
+    abstract val dependencies: ListProperty<String>
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun write() {
+        outputDirectory.get().file("dependencies.txt").asFile.writeText(dependencies.get().joinToString("\n"))
     }
 }
-tasks.named("preBuild").configure { dependsOn(generateDependencyInventory) }
+
+androidComponents {
+    onVariants { variant ->
+        val inventory = tasks.register<DependencyInventoryTask>("generate${variant.name.replaceFirstChar(Char::uppercase)}DependencyInventory") {
+            dependencies.set(variant.runtimeConfiguration.incoming.artifacts.resolvedArtifacts.map { artifacts ->
+                artifacts.mapNotNull { (it.id.componentIdentifier as? ModuleComponentIdentifier)?.displayName }.distinct().sorted()
+            })
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(inventory, DependencyInventoryTask::outputDirectory)
+    }
+}

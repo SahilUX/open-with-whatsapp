@@ -24,10 +24,11 @@ code is only added when the number is clearly local.
 | `0044 7911 123456` | `wa.me/447911123456` |
 | `+971 (0) 50 123 4567` | `wa.me/971501234567` |
 | `+971 4 222 3333,,101` | `wa.me/97142223333` |
+| `8 912 123 4567`, with the code set to `7` | `wa.me/79121234567` |
 | `999`, `*100#` | An error sheet with Call instead |
 
-With the country code set to `7` (Russia and Kazakhstan), a mobile written with the
-leading 8 works too: `8 912 123 4567` opens `wa.me/79121234567`.
+With the country code set to `7` (Russia and Kazakhstan), the leading 8 of a local
+mobile is swapped for `+7`.
 
 Any other number of 11 digits or more without a leading 0 is taken as already having its
 country code. Local mobiles in China and Brazil have 11 digits, so with the code set to

@@ -110,7 +110,7 @@ class PhoneNumberNormalizerTest {
     @Test
     fun `trunk 8 rule leaves every other number alone`() {
         val cases = mapOf(
-            "7" to listOf("79121234567", "84912345678", "8613812345678", "891212345678", "14155552671"),
+            "7" to listOf("79121234567", "84912345678", "8613812345678", "891212345678", "14155552671", "870772001234"),
             "971" to listOf("89121234567", "87011234567")
         )
         cases.forEach { (code, numbers) ->

@@ -20,8 +20,11 @@ object PhoneNumberNormalizer {
      */
     private const val BARE_INTERNATIONAL_LENGTH = 11
 
-    /** Russia and Kazakhstan, trunk prefix 8 in place of +7. No country code is 87 or 89, so this is never a foreign mobile. */
-    private val TRUNK_8_MOBILE = Regex("""8[79]\d{9}""")
+    /**
+     * Russian mobiles and all Kazakh numbers, with trunk prefix 8 in place of +7. No foreign number
+     * matches: 89 is unassigned, and full 870 and 878 numbers are longer than 11 digits.
+     */
+    private val TRUNK_8_NUMBER = Regex("""8[79]\d{9}""")
 
     sealed interface Result {
         /** Digits only, ready to drop into a wa.me link. */
@@ -55,7 +58,7 @@ object PhoneNumberNormalizer {
             digits.startsWith("00") -> digits.drop(2) to "Changed 00 to international format"
             digits.startsWith("0") ->
                 countryCode + digits.drop(1) to "Swapped the leading 0 for +$countryCode"
-            countryCode == "7" && TRUNK_8_MOBILE.matches(digits) ->
+            countryCode == "7" && TRUNK_8_NUMBER.matches(digits) ->
                 countryCode + digits.drop(1) to "Swapped the leading 8 for +$countryCode"
             digits.length >= BARE_INTERNATIONAL_LENGTH -> digits to "Kept the country code"
             else -> countryCode + digits to "Added +$countryCode"

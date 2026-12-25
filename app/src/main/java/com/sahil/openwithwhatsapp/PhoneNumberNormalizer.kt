@@ -19,13 +19,20 @@ object PhoneNumberNormalizer {
      */
     private const val BARE_INTERNATIONAL_LENGTH = 11
 
-    /** No trunk prefix (libphonenumber metadata): a leading 0 is part of the number. */
-    private val ZERO_IS_PART_OF_NUMBER = setOf("39", "378", "225", "229", "242")
+    /**
+     * Countries with no trunk prefix, where a leading 0 is part of the number (libphonenumber
+     * metadata). The pattern says which digits after a bracketed "(0)" need that 0: Italian
+     * mobiles, for one, don't have it.
+     */
+    private val ZERO_IS_PART_OF_NUMBER = mapOf(
+        "39" to Regex("""(?!0|3[1-9]\d{8}$)\d+"""),
+        "378" to Regex("""549\d{6}"""),
+        "225" to Regex("""[157]\d{8}"""),
+        "229" to Regex("""1\d{8}"""),
+        "242" to Regex("""[1-6]\d{7}""")
+    )
 
     private val BRACKETED_ZERO = Regex("""\(\s*0\s*\)""")
-
-    /** Italian mobiles never have a leading 0, but 03x landlines do. */
-    private val ITALIAN_MOBILE = Regex("""3[2-9]\d{8}""")
 
     /** A typed country code as its digits without leading zeros; empty if none are left. */
     fun cleanCountryCode(typed: String): String = typed.filter(Char::isDigit).trimStart('0')
@@ -52,7 +59,7 @@ object PhoneNumberNormalizer {
         BRACKETED_ZERO.find(input)?.let { zero ->
             val before = input.substring(0, zero.range.first).filter(Char::isDigit).trimStart('0')
             val after = input.substring(zero.range.last + 1).filter(Char::isDigit)
-            if (isBracketedZeroKept(before.ifEmpty { countryCode }, after)) {
+            if (ZERO_IS_PART_OF_NUMBER[before.ifEmpty { countryCode }]?.matches(after) == true) {
                 input = input.replaceRange(zero.range, "0")
             } else {
                 input = input.replace(BRACKETED_ZERO, "")
@@ -91,12 +98,5 @@ object PhoneNumberNormalizer {
             cleaned.length > MAX_DIGITS -> Result.Invalid("\"$raw\" is too long to be a phone number")
             else -> Result.Ok(cleaned, notes.toList())
         }
-    }
-
-    private fun isBracketedZeroKept(code: String, after: String): Boolean = when {
-        code !in ZERO_IS_PART_OF_NUMBER || after.startsWith("0") -> false
-        code == "39" -> !ITALIAN_MOBILE.matches(after)
-        code == "378" -> after.startsWith("549") // Landlines only; San Marino mobiles have no 0.
-        else -> true
     }
 }

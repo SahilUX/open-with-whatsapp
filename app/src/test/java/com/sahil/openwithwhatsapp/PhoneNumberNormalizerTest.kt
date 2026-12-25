@@ -142,12 +142,18 @@ class PhoneNumberNormalizerTest {
             assertEquals("39030123456", digitsOf("+39 (0)30 123456", code))
             assertEquals("393471234567", digitsOf("+39 (0) 347 123 4567", code))
             assertEquals("2250712345678", digitsOf("+225 (0)7 12 34 56 78", code))
+            assertEquals("2252721234567", digitsOf("+225 (0) 27 21 23 45 67", code))
+            assertEquals("2290195123456", digitsOf("+229 (0)1 95 12 34 56", code))
+            assertEquals("22990123456", digitsOf("+229 (0) 90 12 34 56", code))
+            assertEquals("242061234567", digitsOf("+242 (0)6 123 4567", code))
+            assertEquals("242222123456", digitsOf("+242 (0) 222 12 34 56", code))
             assertEquals("3780549886377", digitsOf("+378 (0549) 886377", code))
             assertEquals("3780549886377", digitsOf("+378 (0)549 886377", code))
             assertEquals("37866661212", digitsOf("+378 (0) 66 66 12 12", code))
             assertEquals("447911123456", digitsOf("+44 (0) 7911 123456", code))
         }
         assertEquals("390612345678", digitsOf("(0)6 1234 5678", code = "39"))
+        assertEquals("2252721234567", digitsOf("(0)27 21 23 45 67", code = "225"))
         assertEquals("971501234567", digitsOf("(0)50 123 4567"))
         assertEquals("242066123456", digitsOf("+242 06 612 3456", code = "242"))
     }

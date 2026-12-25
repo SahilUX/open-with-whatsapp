@@ -99,50 +99,31 @@ class PhoneNumberNormalizerTest {
     }
 
     @Test
-    fun `11 digit local mobiles get the default country code`() {
-        assertEquals("8613812345678", digitsOf("13812345678", code = "86"))
-        assertEquals("8613812345678", digitsOf("138 1234 5678", code = "86"))
-        assertEquals("5511987654321", digitsOf("11987654321", code = "55"))
-        assertEquals("5555987654321", digitsOf("55987654321", code = "55"))
+    fun `trunk 8 is swapped for the country code in Russia and Kazakhstan`() {
         assertEquals("79121234567", digitsOf("89121234567", code = "7"))
+        assertEquals("79121234567", digitsOf("8 (912) 123-45-67", code = "7"))
         assertEquals("77011234567", digitsOf("87011234567", code = "7"))
+        val result = normalize("89121234567", "7")
+        assertEquals(PhoneNumberNormalizer.Result.Ok("79121234567", listOf("Swapped the leading 8 for +7")), result)
     }
 
     @Test
-    fun `numbers outside the 11 digit mobile patterns are unchanged`() {
+    fun `trunk 8 rule leaves every other number alone`() {
         val cases = mapOf(
-            "86" to listOf("8613812345678", "447911123456", "12812345678", "138123456789", "14155552671"),
-            "55" to listOf("5511987654321", "11887654321", "10987654321", "119876543210", "56987654321"),
-            "7" to listOf("79121234567", "88001234567", "891212345678"),
-            "971" to listOf("13812345678", "11987654321", "89121234567")
+            "7" to listOf("79121234567", "84912345678", "8613812345678", "891212345678", "14155552671"),
+            "971" to listOf("89121234567", "87011234567")
         )
         cases.forEach { (code, numbers) ->
             numbers.forEach { assertEquals("$it with $code", it, digitsOf(it, code)) }
         }
-    }
-
-    @Test
-    fun `plus and 00 numbers skip the 11 digit mobile patterns`() {
-        assertEquals("13812345678", digitsOf("+13812345678", code = "86"))
-        assertEquals("13812345678", digitsOf("0013812345678", code = "86"))
-        assertEquals("11987654321", digitsOf("+11987654321", code = "55"))
         assertEquals("89121234567", digitsOf("+89121234567", code = "7"))
         assertEquals("89121234567", digitsOf("0089121234567", code = "7"))
     }
 
     @Test
-    fun `preview notes explain the 11 digit mobile patterns`() {
-        val cases = listOf(
-            Triple("13812345678", "86", "Added +86"),
-            Triple("11987654321", "55", "Added +55"),
-            Triple("89121234567", "7", "Swapped the leading 8 for +7"),
-            Triple("8613812345678", "86", "Kept the country code")
-        )
-        cases.forEach { (raw, code, expected) ->
-            val result = normalize(raw, code)
-            assertTrue(result is PhoneNumberNormalizer.Result.Ok)
-            if (result is PhoneNumberNormalizer.Result.Ok) assertEquals(raw, listOf(expected), result.notes)
-        }
+    fun `bare 11 digit numbers keep their country code in China and Brazil`() {
+        assertEquals("13105551234", digitsOf("13105551234", code = "86"))
+        assertEquals("51987654321", digitsOf("51987654321", code = "55"))
     }
 
     @Test

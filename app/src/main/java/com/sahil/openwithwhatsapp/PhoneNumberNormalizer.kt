@@ -15,18 +15,12 @@ object PhoneNumberNormalizer {
 
     /**
      * A bare number (no `+`, no `00`, no leading `0`) this long is taken as
-     * already international, unless it matches a local mobile pattern below.
+     * already international. That is wrong for local mobiles in China and Brazil, which
+     * have 11 digits but can't be told apart from foreign numbers missing their `+`.
      */
     private const val BARE_INTERNATIONAL_LENGTH = 11
 
-    /**
-     * Mobile ranges from libphonenumber's PhoneNumberMetadata.xml. Only ranges in use are listed,
-     * so most foreign numbers missing their `+` (a US 1415... or a Chilean 569...) don't match.
-     */
-    private val CHINA_MOBILE = Regex("""1(?:[38]\d|4[57]|[59][0-35-9]|6[25-7]|7[0-35-8])\d{8}""")
-    private val BRAZIL_MOBILE = Regex("""(?:[14689][1-9]|2[12478]|3[1-578]|5[13-5]|7[13-579])9\d{8}""")
-
-    /** Russia and Kazakhstan, written with the trunk prefix 8 in place of +7. */
+    /** Russia and Kazakhstan, trunk prefix 8 in place of +7. No country code is 87 or 89, so this is never a foreign mobile. */
     private val TRUNK_8_MOBILE = Regex("""8[79]\d{9}""")
 
     sealed interface Result {
@@ -56,10 +50,6 @@ object PhoneNumberNormalizer {
 
         val countryCode = defaultCountryCode.filter(Char::isDigit)
 
-        val isLocalElevenDigitMobile =
-            (countryCode == "86" && CHINA_MOBILE.matches(digits)) ||
-                (countryCode == "55" && BRAZIL_MOBILE.matches(digits))
-
         val (international, note) = when {
             isExplicitlyInternational -> digits to "Kept the country code"
             digits.startsWith("00") -> digits.drop(2) to "Changed 00 to international format"
@@ -67,8 +57,7 @@ object PhoneNumberNormalizer {
                 countryCode + digits.drop(1) to "Swapped the leading 0 for +$countryCode"
             countryCode == "7" && TRUNK_8_MOBILE.matches(digits) ->
                 countryCode + digits.drop(1) to "Swapped the leading 8 for +$countryCode"
-            digits.length >= BARE_INTERNATIONAL_LENGTH && !isLocalElevenDigitMobile ->
-                digits to "Kept the country code"
+            digits.length >= BARE_INTERNATIONAL_LENGTH -> digits to "Kept the country code"
             else -> countryCode + digits to "Added +$countryCode"
         }
         notes += note

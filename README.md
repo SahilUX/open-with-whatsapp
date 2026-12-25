@@ -26,11 +26,12 @@ code is only added when the number is clearly local.
 | `+971 4 222 3333,,101` | `wa.me/97142223333` |
 | `999`, `*100#` | An error sheet with Call instead |
 
-In China, Brazil, Russia and Kazakhstan a local mobile can be 11 digits, so with
-the country code set to `86`, `55` or `7` those are recognised as local: with `86`,
-`13812345678` opens `wa.me/8613812345678`, and with `7`, the leading 8 in
-`89121234567` is swapped to give `wa.me/79121234567`. A foreign number written without
-its `+` can look the same as one of these, and is then taken as local.
+With the country code set to `7` (Russia and Kazakhstan), a mobile written with the
+leading 8 works too: `8 912 123 4567` opens `wa.me/79121234567`.
+
+Any other number of 11 digits or more without a leading 0 is taken as already having its
+country code. Local mobiles in China and Brazil have 11 digits, so with the code set to
+`86` or `55` those need their `+86` or `+55` to open the right chat.
 
 The app's home screen has a live preview for checking a number before you trust it,
 with examples to try. The country code defaults to `971` and is changed in Settings

@@ -24,7 +24,12 @@ code is only added when the number is clearly local.
 | `0044 7911 123456` | `wa.me/447911123456` |
 | `+971 (0) 50 123 4567` | `wa.me/971501234567` |
 | `+971 4 222 3333,,101` | `wa.me/97142223333` |
+| `06 1234 5678`, with the code set to `39` | `wa.me/390612345678` |
 | `999`, `*100#` | An error sheet with Call instead |
+
+In Italy (`39`), San Marino (`378`), Ivory Coast (`225`), Benin (`229`) and the
+Republic of the Congo (`242`) a leading 0 is part of the number, so it is kept. A bracketed `(0)` is kept only
+where the number needs it: `+39 (0)6 1234 5678` keeps it, `+39 (0) 347 123 4567` doesn't.
 
 The app's home screen has a live preview for checking a number before you trust it,
 with examples to try. The country code defaults to `971` and is changed in Settings

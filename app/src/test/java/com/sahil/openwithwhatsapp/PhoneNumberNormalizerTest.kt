@@ -99,6 +99,83 @@ class PhoneNumberNormalizerTest {
     }
 
     @Test
+    fun `a local leading 0 is kept where it is part of the number`() {
+        val cases = mapOf(
+            "39" to ("06 1234 5678" to "390612345678"),
+            "378" to ("0549 123456" to "3780549123456"),
+            "225" to ("07 12 34 56 78" to "2250712345678"),
+            "229" to ("01 90 12 34 56" to "2290190123456"),
+            "242" to ("06 612 3456" to "242066123456")
+        )
+        cases.forEach { (code, case) ->
+            val (raw, expected) = case
+            assertEquals(PhoneNumberNormalizer.Result.Ok(expected, listOf("Added +$code")), normalize(raw, code))
+        }
+    }
+
+    @Test
+    fun `international numbers keep the 0 where it is part of the number`() {
+        val cases = mapOf(
+            "+39 06 1234 5678" to "Kept the country code",
+            "0039 06 1234 5678" to "Changed 00 to international format",
+            "39 06 1234 5678" to "Kept the country code"
+        )
+        cases.forEach { (raw, note) ->
+            assertEquals(PhoneNumberNormalizer.Result.Ok("390612345678", listOf(note)), normalize(raw, "39"))
+        }
+        assertEquals("2250712345678", digitsOf("+225 07 12 34 56 78", code = "225"))
+    }
+
+    @Test
+    fun `kept zero codes leave other numbers alone`() {
+        assertEquals("393471234567", digitsOf("347 123 4567", code = "39"))
+        assertEquals("447911123456", digitsOf("0044 7911 123456", code = "39"))
+        assertEquals("390612345678", digitsOf("+39 (0) 06 1234 5678", code = "39"))
+        assertEquals("390612345678", digitsOf("+39 06 1234 5678"))
+    }
+
+    @Test
+    fun `bracketed zero is kept only where it is part of the number`() {
+        listOf("39", "971").forEach { code ->
+            assertEquals("390612345678", digitsOf("+39 (0)6 1234 5678", code))
+            assertEquals("390612345678", digitsOf("0039 (0)6 1234 5678", code))
+            assertEquals("39030123456", digitsOf("+39 (0)30 123456", code))
+            assertEquals("393471234567", digitsOf("+39 (0) 347 123 4567", code))
+            assertEquals("2250712345678", digitsOf("+225 (0)7 12 34 56 78", code))
+            assertEquals("2252721234567", digitsOf("+225 (0) 27 21 23 45 67", code))
+            assertEquals("2290195123456", digitsOf("+229 (0)1 95 12 34 56", code))
+            assertEquals("22990123456", digitsOf("+229 (0) 90 12 34 56", code))
+            assertEquals("242061234567", digitsOf("+242 (0)6 123 4567", code))
+            assertEquals("242222123456", digitsOf("+242 (0) 222 12 34 56", code))
+            assertEquals("3780549886377", digitsOf("+378 (0549) 886377", code))
+            assertEquals("3780549886377", digitsOf("+378 (0)549 886377", code))
+            assertEquals("37866661212", digitsOf("+378 (0) 66 66 12 12", code))
+            assertEquals("447911123456", digitsOf("+44 (0) 7911 123456", code))
+        }
+        assertEquals("390612345678", digitsOf("(0)6 1234 5678", code = "39"))
+        assertEquals("2252721234567", digitsOf("(0)27 21 23 45 67", code = "225"))
+        assertEquals("971501234567", digitsOf("(0)50 123 4567"))
+        assertEquals("242066123456", digitsOf("+242 06 612 3456", code = "242"))
+    }
+
+    @Test
+    fun `typed country code keeps its digits without leading zeros`() {
+        val cases = mapOf(
+            "0044" to "44",
+            "00971" to "971",
+            "+44" to "44",
+            "971" to "971",
+            "000" to "",
+            "" to ""
+        )
+        cases.forEach { (typed, expected) ->
+            assertEquals(typed, expected, PhoneNumberNormalizer.cleanCountryCode(typed))
+        }
+        assertEquals("447911123456", digitsOf("07911 123456", code = "0044"))
+        assertEquals("390612345678", digitsOf("06 1234 5678", code = "0039"))
+    }
+
+    @Test
     fun `preview notes use the edited country code`() {
         val result = normalize("050 123 4567", "966")
         assertTrue(result is PhoneNumberNormalizer.Result.Ok)

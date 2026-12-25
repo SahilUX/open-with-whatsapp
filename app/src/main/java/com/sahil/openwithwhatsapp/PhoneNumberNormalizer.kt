@@ -14,10 +14,17 @@ object PhoneNumberNormalizer {
     private const val MAX_DIGITS = 15
 
     /**
-     * A bare number (no `+`, no `00`, no leading `0`) this long is already
-     * international -- local subscriber numbers don't reach 11 digits.
+     * A bare number (no `+`, no `00`, no leading `0`) this long is taken as
+     * already international. That is wrong for local mobiles in China and Brazil, which
+     * have 11 digits but can't always be told apart from foreign numbers missing their `+`.
      */
     private const val BARE_INTERNATIONAL_LENGTH = 11
+
+    /**
+     * Russian mobiles, and Kazakh mobiles and landlines, with trunk prefix 8 in place of +7. No foreign number
+     * matches: 89 is unassigned, and full 870 and 878 numbers are longer than 11 digits.
+     */
+    private val TRUNK_8_NUMBER = Regex("""8[79]\d{9}""")
 
     sealed interface Result {
         /** Digits only, ready to drop into a wa.me link. */
@@ -46,21 +53,17 @@ object PhoneNumberNormalizer {
 
         val countryCode = defaultCountryCode.filter(Char::isDigit)
 
-        when {
-            isExplicitlyInternational -> notes += "Kept the country code"
-            digits.startsWith("00") -> notes += "Changed 00 to international format"
-            digits.startsWith("0") -> notes += "Swapped the leading 0 for +$countryCode"
-            digits.length >= BARE_INTERNATIONAL_LENGTH -> notes += "Kept the country code"
-            else -> notes += "Added +$countryCode"
+        val (international, note) = when {
+            isExplicitlyInternational -> digits to "Kept the country code"
+            digits.startsWith("00") -> digits.drop(2) to "Changed 00 to international format"
+            digits.startsWith("0") ->
+                countryCode + digits.drop(1) to "Swapped the leading 0 for +$countryCode"
+            countryCode == "7" && TRUNK_8_NUMBER.matches(digits) ->
+                countryCode + digits.drop(1) to "Swapped the leading 8 for +$countryCode"
+            digits.length >= BARE_INTERNATIONAL_LENGTH -> digits to "Kept the country code"
+            else -> countryCode + digits to "Added +$countryCode"
         }
-
-        val international = when {
-            isExplicitlyInternational -> digits
-            digits.startsWith("00") -> digits.drop(2)
-            digits.startsWith("0") -> countryCode + digits.drop(1)
-            digits.length >= BARE_INTERNATIONAL_LENGTH -> digits
-            else -> countryCode + digits
-        }
+        notes += note
 
         // "+971 050 123 4567" -- a trunk zero survives the country code in the wild,
         // but E.164 never keeps it.

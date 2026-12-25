@@ -99,6 +99,34 @@ class PhoneNumberNormalizerTest {
     }
 
     @Test
+    fun `trunk 8 is swapped for the country code in Russia and Kazakhstan`() {
+        assertEquals("79121234567", digitsOf("89121234567", code = "7"))
+        assertEquals("79121234567", digitsOf("8 (912) 123-45-67", code = "7"))
+        assertEquals("77011234567", digitsOf("87011234567", code = "7"))
+        val result = normalize("89121234567", "7")
+        assertEquals(PhoneNumberNormalizer.Result.Ok("79121234567", listOf("Swapped the leading 8 for +7")), result)
+    }
+
+    @Test
+    fun `trunk 8 rule leaves every other number alone`() {
+        val cases = mapOf(
+            "7" to listOf("79121234567", "84912345678", "8613812345678", "891212345678", "14155552671", "870772001234"),
+            "971" to listOf("89121234567", "87011234567")
+        )
+        cases.forEach { (code, numbers) ->
+            numbers.forEach { assertEquals("$it with $code", it, digitsOf(it, code)) }
+        }
+        assertEquals("89121234567", digitsOf("+89121234567", code = "7"))
+        assertEquals("89121234567", digitsOf("0089121234567", code = "7"))
+    }
+
+    @Test
+    fun `bare 11 digit numbers keep their country code in China and Brazil`() {
+        assertEquals("13105551234", digitsOf("13105551234", code = "86"))
+        assertEquals("51987654321", digitsOf("51987654321", code = "55"))
+    }
+
+    @Test
     fun `preview notes use the edited country code`() {
         val result = normalize("050 123 4567", "966")
         assertTrue(result is PhoneNumberNormalizer.Result.Ok)

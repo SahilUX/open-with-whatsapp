@@ -31,7 +31,7 @@ class AppSettingsActivity : AppCompatActivity() {
 
         ui.sectionHeading(body, "Local numbers", first = true)
         val field = ui.field(body, "Country code", Settings.DEFAULT_COUNTRY_CODE, InputType.TYPE_CLASS_NUMBER,
-            prefix = "+", helper = "", maxLength = 4)
+            prefix = "+", helper = "", maxLength = 5)
         country = field.edit
         helper = field.helper
         country.setText(savedInstanceState?.getString("country") ?: Settings.countryCode(this))
@@ -62,7 +62,7 @@ class AppSettingsActivity : AppCompatActivity() {
 
     /** Save is enabled only when the effective code changes, and the line above it says why (1f.5). */
     private fun refresh() {
-        val code = country.text.toString().filter(Char::isDigit).ifEmpty { Settings.DEFAULT_COUNTRY_CODE }
+        val code = Settings.effectiveCode(country.text.toString())
         val changed = code != Settings.countryCode(this)
         save.isEnabled = changed
         saveNote.text = if (changed) "Local numbers will get +$code" else "Change the code to save it"

@@ -55,4 +55,4 @@ The successful redirect stays invisible. Android owns the chooser and the launch
 
 ## Behaviour retained
 
-The package name, the launcher component (`.SettingsActivity`, now an alias of `HomeActivity`), the preference key, the default country code, the four-digit input limit and the normalisation rules are unchanged. An empty code saves as 971. No call permission is requested. Call instead uses `ACTION_DIAL` with an explicit dialler target and never places a call.
+The package name, the launcher component (`.SettingsActivity`, now an alias of `HomeActivity`), the preference key and the default country code are unchanged. The country code field takes up to five digits, enough for `00` and a three-digit code. Leading zeros are dropped on save, and an empty code saves as 971. No call permission is requested. Call instead uses `ACTION_DIAL` with an explicit dialler target and never places a call.

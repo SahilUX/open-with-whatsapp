@@ -2,7 +2,7 @@ package com.sahil.openwithwhatsapp
 
 /**
  * Turns whatever a `tel:` link happens to contain into the bare international
- * digit string WhatsApp expects (no `+`, no spaces, no leading zeros).
+ * digit string WhatsApp expects (no `+`, no spaces, no `00` prefix).
  *
  * A number that already carries a country code is never rewritten; the default
  * country code is only prepended to numbers that are clearly local.
@@ -18,6 +18,17 @@ object PhoneNumberNormalizer {
      * international -- local subscriber numbers don't reach 11 digits.
      */
     private const val BARE_INTERNATIONAL_LENGTH = 11
+
+    /** No trunk prefix (libphonenumber metadata): a leading 0 is part of the number. */
+    private val ZERO_IS_PART_OF_NUMBER = setOf("39", "378", "225", "229", "242")
+
+    private val BRACKETED_ZERO = Regex("""\(\s*0\s*\)""")
+
+    /** Italian mobiles never have a leading 0, but 03x landlines do. */
+    private val ITALIAN_MOBILE = Regex("""3[2-9]\d{8}""")
+
+    /** A typed country code as its digits without leading zeros; empty if none are left. */
+    fun cleanCountryCode(typed: String): String = typed.filter(Char::isDigit).trimStart('0')
 
     sealed interface Result {
         /** Digits only, ready to drop into a wa.me link. */
@@ -35,37 +46,40 @@ object PhoneNumberNormalizer {
             notes += "Dropped the extension"
         }
 
-        // "+971 (0) 50 123 4567" -- the bracketed trunk zero is not part of the number.
-        val withoutBracketZero = input.replace(Regex("""\(\s*0\s*\)"""), "")
-        if (withoutBracketZero != input) notes += "Removed the bracketed trunk zero"
-        input = withoutBracketZero
+        val countryCode = cleanCountryCode(defaultCountryCode)
+
+        // "+971 (0) 50 123 4567" -- the bracketed zero is a trunk zero, except in "+39 (0)6 1234 5678".
+        BRACKETED_ZERO.find(input)?.let { zero ->
+            val before = input.substring(0, zero.range.first).filter(Char::isDigit).trimStart('0')
+            val after = input.substring(zero.range.last + 1).filter(Char::isDigit)
+            if (isBracketedZeroKept(before.ifEmpty { countryCode }, after)) {
+                input = input.replaceRange(zero.range, "0")
+            } else {
+                input = input.replace(BRACKETED_ZERO, "")
+                notes += "Removed the bracketed trunk zero"
+            }
+        }
 
         val isExplicitlyInternational = input.startsWith("+")
         val digits = input.filter(Char::isDigit)
         if (digits.isEmpty()) return Result.Invalid("no digits in \"$raw\"")
 
-        val countryCode = defaultCountryCode.filter(Char::isDigit)
+        val keepsZero = countryCode in ZERO_IS_PART_OF_NUMBER
 
-        when {
-            isExplicitlyInternational -> notes += "Kept the country code"
-            digits.startsWith("00") -> notes += "Changed 00 to international format"
-            digits.startsWith("0") -> notes += "Swapped the leading 0 for +$countryCode"
-            digits.length >= BARE_INTERNATIONAL_LENGTH -> notes += "Kept the country code"
-            else -> notes += "Added +$countryCode"
+        val (international, note) = when {
+            isExplicitlyInternational -> digits to "Kept the country code"
+            digits.startsWith("00") -> digits.drop(2) to "Changed 00 to international format"
+            digits.startsWith("0") && keepsZero -> countryCode + digits to "Added +$countryCode"
+            digits.startsWith("0") ->
+                countryCode + digits.drop(1) to "Swapped the leading 0 for +$countryCode"
+            digits.length >= BARE_INTERNATIONAL_LENGTH -> digits to "Kept the country code"
+            else -> countryCode + digits to "Added +$countryCode"
         }
+        notes += note
 
-        val international = when {
-            isExplicitlyInternational -> digits
-            digits.startsWith("00") -> digits.drop(2)
-            digits.startsWith("0") -> countryCode + digits.drop(1)
-            digits.length >= BARE_INTERNATIONAL_LENGTH -> digits
-            else -> countryCode + digits
-        }
-
-        // "+971 050 123 4567" -- a trunk zero survives the country code in the wild,
-        // but E.164 never keeps it.
+        // "+971 050 123 4567" -- a trunk zero survives the country code in the wild.
         val cleaned =
-            if (countryCode.isNotEmpty() && international.startsWith("${countryCode}0")) {
+            if (countryCode.isNotEmpty() && !keepsZero && international.startsWith("${countryCode}0")) {
                 notes += "Removed the trunk zero after +$countryCode"
                 countryCode + international.drop(countryCode.length + 1)
             } else {
@@ -77,5 +91,12 @@ object PhoneNumberNormalizer {
             cleaned.length > MAX_DIGITS -> Result.Invalid("\"$raw\" is too long to be a phone number")
             else -> Result.Ok(cleaned, notes.toList())
         }
+    }
+
+    private fun isBracketedZeroKept(code: String, after: String): Boolean = when {
+        code !in ZERO_IS_PART_OF_NUMBER || after.startsWith("0") -> false
+        code == "39" -> !ITALIAN_MOBILE.matches(after)
+        code == "378" -> after.startsWith("549") // Landlines only; San Marino mobiles have no 0.
+        else -> true
     }
 }

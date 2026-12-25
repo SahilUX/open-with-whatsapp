@@ -16,12 +16,12 @@ object PhoneNumberNormalizer {
     /**
      * A bare number (no `+`, no `00`, no leading `0`) this long is taken as
      * already international. That is wrong for local mobiles in China and Brazil, which
-     * have 11 digits but can't be told apart from foreign numbers missing their `+`.
+     * have 11 digits but can't always be told apart from foreign numbers missing their `+`.
      */
     private const val BARE_INTERNATIONAL_LENGTH = 11
 
     /**
-     * Russian mobiles and all Kazakh numbers, with trunk prefix 8 in place of +7. No foreign number
+     * Russian mobiles, and Kazakh mobiles and landlines, with trunk prefix 8 in place of +7. No foreign number
      * matches: 89 is unassigned, and full 870 and 878 numbers are longer than 11 digits.
      */
     private val TRUNK_8_NUMBER = Regex("""8[79]\d{9}""")

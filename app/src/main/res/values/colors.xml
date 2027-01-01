@@ -1,5 +1,5 @@
 <resources>
-    <!-- Brand tokens, sahilsaleem.com design.md 1f.0. Dark values in values-night. -->
+    <!-- Brand tokens, SahilUX/sahil-design design.md 1f.0. Dark values in values-night. -->
     <color name="brand_ground">#FFFFFF</color>
     <color name="brand_ink">#111111</color>
     <color name="brand_muted">#555555</color>

@@ -13,8 +13,8 @@ opening WhatsApp. This app does the conversion and the hand-off.
 
 ## What it does to a number
 
-A number that already has a country code is never changed. The default country
-code is only added when the number is clearly local.
+A number that already has a country code keeps it. Only a stray 0 after the code is
+removed. The default country code is only added when the number reads as local.
 
 | Tapped | Opens |
 | --- | --- |
@@ -24,7 +24,20 @@ code is only added when the number is clearly local.
 | `0044 7911 123456` | `wa.me/447911123456` |
 | `+971 (0) 50 123 4567` | `wa.me/971501234567` |
 | `+971 4 222 3333,,101` | `wa.me/97142223333` |
+| `06 1234 5678`, with the code set to `39` | `wa.me/390612345678` |
+| `8 912 123 4567`, with the code set to `7` | `wa.me/79121234567` |
+| `138 1234 5678`, with the code set to `86` | `wa.me/8613812345678` |
 | `999`, `*100#` | An error sheet with Call instead |
+
+Each country's rules come from Google's
+[libphonenumber](https://github.com/google/libphonenumber), which is part of the app and
+works offline. In Italy, for example, the 0 of a landline is part of the number, so it stays.
+
+Some numbers of 11 digits or more are valid both as a local number and as a foreign number
+without its `+`. The app then reads the number as foreign. With the code set to `86`,
+`131 0555 1234` opens the US number `+1 310 555 1234`. Write such a number with its `+86`
+to open the right chat. This mostly affects mobiles in China, Brazil and Germany, and
+Russian landlines written with an 8.
 
 The app's home screen has a live preview for checking a number before you trust it,
 with examples to try. The country code defaults to `971` and is changed in Settings
@@ -78,7 +91,7 @@ echo "sdk.dir=/opt/homebrew/share/android-commandlinetools" > local.properties
 
 | File | Role |
 | --- | --- |
-| `PhoneNumberNormalizer.kt` | All the number rewriting. Pure Kotlin, unit tested. |
+| `PhoneNumberNormalizer.kt` | All the number rewriting, using libphonenumber. No Android types, unit tested. |
 | `RedirectActivity.kt` | Invisible activity registered for `tel:` links. |
 | `WhatsApp.kt` | Builds the `wa.me` intent, prefers the app over a browser. |
 | `HomeActivity.kt` | Home: the live preview and examples. Launched through the `.SettingsActivity` alias. |

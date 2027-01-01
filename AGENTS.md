@@ -4,7 +4,7 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 
 ## Layout
 
-- `app/src/main/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizer.kt`: all number rewriting. Pure Kotlin, no Android types, unit tested.
+- `app/src/main/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizer.kt`: all number rewriting, with each country's rules from Google's libphonenumber. No Android types, unit tested.
 - `RedirectActivity.kt`: invisible activity registered for `tel:` links (`ACTION_VIEW` and `ACTION_DIAL`, not `ACTION_CALL`).
 - `WhatsApp.kt`: builds the `wa.me` intent and prefers the WhatsApp app over a browser.
 - `Settings.kt`: the stored default country code (`971`).

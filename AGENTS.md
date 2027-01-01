@@ -4,7 +4,7 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 
 ## Layout
 
-- `app/src/main/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizer.kt`: all number rewriting. Pure Kotlin, no Android types, unit tested.
+- `app/src/main/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizer.kt`: all number rewriting, with each country's rules from Google's libphonenumber. No Android types, unit tested.
 - `RedirectActivity.kt`: invisible activity registered for `tel:` links (`ACTION_VIEW` and `ACTION_DIAL`, not `ACTION_CALL`).
 - `WhatsApp.kt`: builds the `wa.me` intent and prefers the WhatsApp app over a browser.
 - `Settings.kt`: the stored default country code (`971`).
@@ -30,7 +30,7 @@ Verified with JDK 17 and Android SDK 36: `./gradlew test assembleRelease --no-da
 ## Conventions
 
 - Keep the number logic in `PhoneNumberNormalizer.kt`, free of Android classes, so it stays unit testable. A change to how a number is rewritten comes with a test case, and a row in the README's table when it changes what a user sees.
-- A number that already has a country code is never changed; the default code is added only when the number is clearly local. Don't weaken that.
+- A number that already has a country code keeps it, and loses at most a stray 0 after the code; the default code is added only when the number is clearly local. Don't weaken that.
 - Don't register for `ACTION_CALL` or ask for `CALL_PHONE`.
 - `versionCode` and `versionName` in `app/build.gradle.kts` are edited by hand when releasing.
 - The project is GPL-3.0; the Gradle wrapper files keep their own Apache-2.0 licence.

@@ -52,6 +52,7 @@ android {
 dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.google.android.material:material:1.14.0")
+    implementation("com.googlecode.libphonenumber:libphonenumber:9.0.46")
     testImplementation("junit:junit:4.13.2")
 }
 

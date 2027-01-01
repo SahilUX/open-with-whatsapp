@@ -44,6 +44,7 @@ class AboutActivity : AppCompatActivity() {
             }
             link(body, "Material Components", "Apache-2.0", "https://github.com/material-components/material-components-android/blob/master/LICENSE")
             link(body, "AndroidX", "Apache-2.0", "https://android.googlesource.com/platform/frameworks/support/+/androidx-main/LICENSE.txt")
+            link(body, "libphonenumber", "Apache-2.0", "https://github.com/google/libphonenumber/blob/master/LICENSE")
             ui.row(body, "Included libraries", "From this build's runtime dependencies") {
                 ui.sheet("Included libraries") { list, _ ->
                     assets.open("dependencies.txt").bufferedReader().use { it.readLines() }.forEach { dependency ->

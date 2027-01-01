@@ -30,9 +30,6 @@ object PhoneNumberNormalizer {
 
     private val BRACKETED_ZERO = Regex("""\(\s*0\s*\)""")
 
-    private val DIALLABLE_TYPES =
-        setOf(PhoneNumberType.MOBILE, PhoneNumberType.FIXED_LINE, PhoneNumberType.FIXED_LINE_OR_MOBILE)
-
     private val phoneUtil = PhoneNumberUtil.getInstance()
 
     sealed interface Result {
@@ -139,9 +136,19 @@ object PhoneNumberNormalizer {
             val asWritten = international(digits, "Kept the country code")
             if (isValidAsWritten(asWritten.digits)) return asWritten
             val parsed = parseLocal(digits)?.takeIf {
-                it.countryCodeSource == CountryCodeSource.FROM_DEFAULT_COUNTRY && phoneUtil.getNumberType(it) in DIALLABLE_TYPES
+                it.countryCodeSource == CountryCodeSource.FROM_DEFAULT_COUNTRY && readsAsLocal(digits, it)
             }
             return if (parsed != null) local(digits, parsed) else asWritten
+        }
+
+        /**
+         * Landline patterns in countries such as Germany and Indonesia are loose enough to match
+         * foreign numbers, so a landline counts only when it was written with its trunk prefix.
+         */
+        private fun readsAsLocal(digits: String, number: PhoneNumber): Boolean = when (phoneUtil.getNumberType(number)) {
+            PhoneNumberType.MOBILE, PhoneNumberType.FIXED_LINE_OR_MOBILE -> true
+            PhoneNumberType.FIXED_LINE -> e164(number) != code + digits
+            else -> false
         }
 
         /** [digits] as a valid number of this country, or null. */

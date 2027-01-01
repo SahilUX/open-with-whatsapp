@@ -153,6 +153,19 @@ class PhoneNumberNormalizerTest {
     }
 
     @Test
+    fun `long bare number is not taken for a landline of the chosen country`() {
+        val cases = mapOf(
+            "49" to listOf("553187654321", "5215512345678", "447700900123", "491511234567"),
+            "43" to listOf("551187654321", "5215512345678"),
+            "62" to listOf("62183240346")
+        )
+        cases.forEach { (code, numbers) ->
+            numbers.forEach { assertConverted(it, code, it, "Kept the country code") }
+        }
+        assertConverted("8 (812) 123-45-67", "7", "78121234567", "Swapped the leading 8 for +7")
+    }
+
+    @Test
     fun `a local leading 0 is kept where it is part of the number`() {
         val cases = mapOf(
             "39" to ("06 1234 5678" to "390612345678"),

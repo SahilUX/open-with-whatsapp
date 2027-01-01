@@ -30,7 +30,7 @@ Verified with JDK 17 and Android SDK 36: `./gradlew test assembleRelease --no-da
 ## Conventions
 
 - Keep the number logic in `PhoneNumberNormalizer.kt`, free of Android classes, so it stays unit testable. A change to how a number is rewritten comes with a test case, and a row in the README's table when it changes what a user sees.
-- A number that already has a country code is never changed; the default code is added only when the number is clearly local. Don't weaken that.
+- A number that already has a country code keeps it, and loses at most a stray 0 after the code; the default code is added only when the number is clearly local. Don't weaken that.
 - Don't register for `ACTION_CALL` or ask for `CALL_PHONE`.
 - `versionCode` and `versionName` in `app/build.gradle.kts` are edited by hand when releasing.
 - The project is GPL-3.0; the Gradle wrapper files keep their own Apache-2.0 licence.

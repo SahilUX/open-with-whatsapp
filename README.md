@@ -37,7 +37,8 @@ Some numbers of 11 digits or more are valid both as a local number and as a fore
 without its `+`. The app then reads the number as foreign. With the code set to `86`,
 `131 0555 1234` opens the US number `+1 310 555 1234`. Write such a number with its `+86`
 to open the right chat. This mostly affects mobiles in China, Brazil and Germany, and
-Russian landlines written with an 8.
+Russian landlines written with an 8. A landline of 11 digits or more also needs its leading
+0 or its country code.
 
 The app's home screen has a live preview for checking a number before you trust it,
 with examples to try. The country code defaults to `971` and is changed in Settings

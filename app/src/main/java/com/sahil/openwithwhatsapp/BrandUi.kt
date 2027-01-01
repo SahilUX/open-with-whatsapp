@@ -442,7 +442,7 @@ class BrandUi(val context: Context) {
             dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.setBackgroundColor(Color.TRANSPARENT)
             dialog.window?.let { window ->
                 window.setDimAmount(scrimAlpha)
-                // Before Android 15 the bar takes the sheet's `raised` fill. Later versions ignore this: see values-v35/themes.xml.
+                // The bar takes the sheet's `raised` fill. Android 15 and later ignore this with gesture navigation: see values-v35/themes.xml.
                 @Suppress("DEPRECATION")
                 if (android.os.Build.VERSION.SDK_INT >= 26 || dark) window.navigationBarColor = raised
                 WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !dark

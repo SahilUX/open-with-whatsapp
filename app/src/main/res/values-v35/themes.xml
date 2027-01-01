@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- From Android 15 the navigation bar can't be coloured, so the sheet itself reaches behind it. -->
+    <!-- From Android 15 the gesture navigation bar can't be coloured, so the sheet itself reaches behind it. -->
     <style name="ThemeOverlay.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="enableEdgeToEdge">true</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

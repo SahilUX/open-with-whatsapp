@@ -39,7 +39,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /**
- * The standard components of sahilsaleem.com design.md 1f, built once for every page.
+ * The standard components of SahilUX/sahil-design design.md 1f, built once for every page.
  * Tokens and type come from 1f.0; navigation chrome is Android's own Material 3 top app bar (1f.3).
  */
 class BrandUi(val context: Context) {

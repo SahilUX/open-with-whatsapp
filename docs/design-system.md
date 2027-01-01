@@ -1,9 +1,9 @@
 # App design system
 
-This app follows the shared brand system in sahilsaleem.com's design doc:
+This app follows the shared brand system in the `SahilUX/sahil-design` repo (private):
 
-- [Section 1e, page rules](https://github.com/SahilUX/sahilsaleem.com/blob/main/docs/redesign/design.md#1e-page-rules-hierarchy-lists-actions-sahil-2026-12-10): one CTA, one hero, lists, actions by kind, no "Use system colors".
-- [Section 1f, standard components](https://github.com/SahilUX/sahilsaleem.com/blob/main/docs/redesign/design.md#1f-standard-components-sahil-2026-12-11): sizes, type, states and how each component is built. The clickable reference is [components.html](https://github.com/SahilUX/sahilsaleem.com/blob/main/docs/redesign/components.html).
+- [Section 1e, page rules](https://github.com/SahilUX/sahil-design/blob/main/design.md#1e-page-rules-hierarchy-lists-actions-sahil-2026-12-10): one CTA, one hero, lists, actions by kind, no "Use system colors".
+- [Section 1f, standard components](https://github.com/SahilUX/sahil-design/blob/main/design.md#1f-standard-components-sahil-2026-12-11): sizes, type, states and how each component is built. The clickable reference is [components.html](https://github.com/SahilUX/sahil-design/blob/main/components.html).
 
 When this file and design.md disagree, design.md wins and this file is fixed. [redesign-2026.md](redesign-2026.md) records the earlier exploration. Before and after screenshots of the move to 1e and 1f are in [redesign-2026/screens-design-fix](redesign-2026/screens-design-fix/index.html).
 

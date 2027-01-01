@@ -13,14 +13,16 @@ object Settings {
     fun countryCode(context: Context): String =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_COUNTRY_CODE, DEFAULT_COUNTRY_CODE)
-            ?.takeIf { it.isNotBlank() }
-            ?: DEFAULT_COUNTRY_CODE
+            .let { effectiveCode(it.orEmpty()) }
 
     fun setCountryCode(context: Context, value: String) {
-        val digits = value.filter(Char::isDigit).ifEmpty { DEFAULT_COUNTRY_CODE }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()
-            .putString(KEY_COUNTRY_CODE, digits)
+            .putString(KEY_COUNTRY_CODE, effectiveCode(value))
             .apply()
     }
+
+    /** The code that is saved and used for what was typed. */
+    fun effectiveCode(typed: String): String =
+        PhoneNumberNormalizer.cleanCountryCode(typed).ifEmpty { DEFAULT_COUNTRY_CODE }
 }

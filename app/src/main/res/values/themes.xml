@@ -15,7 +15,9 @@
         <item name="android:fontFamily">@font/archivo_regular</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="android:windowBackground">@color/brand_ground</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Sheet</item>
     </style>
+    <style name="ThemeOverlay.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog" />
     <style name="Theme.Invisible" parent="Theme.OpenWithWhatsApp">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>

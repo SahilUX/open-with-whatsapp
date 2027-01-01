@@ -11,7 +11,7 @@ android {
     defaultConfig {
         applicationId = "com.sahil.openwithwhatsapp"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 4
         versionName = "2.1.0"
     }

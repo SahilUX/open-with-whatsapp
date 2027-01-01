@@ -15,7 +15,7 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 
 ## Build and test
 
-Needs JDK 17 and the Android SDK (platform 36, build tools 36.0.0). Gradle is 9.9.4 through the wrapper and the Android Gradle plugin is 9.5.3, which compiles Kotlin itself with its default Kotlin 2.2.10, so there is no separate Kotlin plugin. `compileSdk` is 36; `targetSdk` stays 34 until the edge-to-edge and back behaviour of 35 and 36 has been checked on a device. `README.md` lists the Homebrew setup commands.
+Needs JDK 17 and the Android SDK (platform 36, build tools 36.0.0). Gradle is 9.9.4 through the wrapper and the Android Gradle plugin is 9.5.3, which compiles Kotlin itself with its default Kotlin 2.2.10, so there is no separate Kotlin plugin. `compileSdk` and `targetSdk` are 36. Android 15 and later ignore the status bar colour, and the navigation bar colour with gesture navigation, so pages and sheets draw behind the bars (`values-v35/themes.xml` for sheets). `README.md` lists the Homebrew setup commands.
 
 ```sh
 export JAVA_HOME=<a JDK 17>

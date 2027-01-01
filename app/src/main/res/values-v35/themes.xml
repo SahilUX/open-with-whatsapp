@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- From Android 15 the gesture navigation bar can't be coloured, so the sheet itself reaches behind it. -->
+    <style name="ThemeOverlay.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="bottomSheetStyle">@style/Widget.Sheet</item>
+    </style>
+    <!-- BrandUi.sheet() adds the bottom inset inside the sheet's own fill. -->
+    <style name="Widget.Sheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="paddingBottomSystemWindowInsets">false</item>
+    </style>
+</resources>

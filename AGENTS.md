@@ -9,7 +9,7 @@ An Android app (Kotlin, one module) that appears in the "Open with" list for a t
 - `WhatsApp.kt`: builds the `wa.me` intent and prefers the WhatsApp app over a browser.
 - `Settings.kt`: the stored default country code (`971`).
 - `HomeActivity.kt` (home and live preview; the launcher entry is the `.SettingsActivity` alias, kept so pinned icons survive updates), `AppSettingsActivity.kt` (country code, Help, About rows), `AboutActivity.kt`.
-- `BrandUi.kt`: the standard components every page uses. `docs/design-system.md` maps them to sahilsaleem.com design.md 1e and 1f; build new UI from them, not by hand.
+- `BrandUi.kt`: the standard components every page uses. `docs/design-system.md` maps them to `design.md` 1e and 1f in `SahilUX/sahil-design`; build new UI from them, not by hand.
 - `app/src/test/java/com/sahil/openwithwhatsapp/PhoneNumberNormalizerTest.kt`: the unit tests (JUnit 4).
 - `.github/workflows/release.yml`: pushing a `v*` tag builds a signed release APK and attaches it to a GitHub Release. The signing key lives in repository secrets; it is never in the repo.
 
